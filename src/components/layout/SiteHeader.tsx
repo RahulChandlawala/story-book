@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { kandas } from "@/content/kandas";
 import { site } from "@/content/site";
 import { getLenis, scrollToHash } from "@/lib/smooth-scroll";
+import { ContinueReading } from "@/components/chapter/ProgressMarks";
 
 /** A drawn bow: the site's emblem. */
 function BowMark({ className }: { className?: string }) {
@@ -224,6 +225,7 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
+            <ContinueReading className="mt-12" onNavigate={() => setOpen(false)} />
           </div>
           <ol className="border-t border-bone/20">
             {kandas.map((k, i) => (

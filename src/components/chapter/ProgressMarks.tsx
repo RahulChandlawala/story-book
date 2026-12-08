@@ -1,0 +1,53 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useReadingProgress } from "@/lib/reading-progress";
+
+/** A small "Read" tick for a chapter the reader has finished. */
+export function ReadMark({ id, className = "" }: { id: string; className?: string }) {
+  const { read } = useReadingProgress();
+  if (!read.includes(id)) return null;
+  return (
+    <span className={`label inline-flex items-center gap-1.5 text-gold ${className}`}>
+      <svg viewBox="0 0 12 12" aria-hidden="true" className="h-3 w-3">
+        <path d="M2 6.5 5 9l5-6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+      Read
+    </span>
+  );
+}
+
+/** "Continue reading" link to the last chapter the reader opened, if any. */
+export function ContinueReading({ className = "", onNavigate }: { className?: string; onNavigate?: () => void }) {
+  const { last } = useReadingProgress();
+  const pathname = usePathname();
+  if (!last || last.href === pathname) return null;
+  return (
+    <Link href={last.href} onClick={onNavigate} className={`group block ${className}`}>
+      <span className="label text-gold">Continue reading</span>
+      <span className="mt-1 block font-display text-2xl italic transition-transform duration-500 ease-[var(--ease-gallery)] group-hover:translate-x-2">
+        {last.title}
+      </span>
+      <span className="label opacity-60">{last.kandaName}</span>
+    </Link>
+  );
+}
+
+/** Left and right arrow keys step to the previous and next chapter. */
+export function ChapterKeys({ prev, next }: { prev?: string; next?: string }) {
+  const router = useRouter();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable=true]")) return;
+      if (e.key === "ArrowLeft" && prev) router.push(prev);
+      if (e.key === "ArrowRight" && next) router.push(next);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [prev, next, router]);
+  return null;
+}

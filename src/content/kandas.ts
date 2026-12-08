@@ -1,5 +1,6 @@
 import type { Kanda, KandaSlug } from "@/types/content";
 import { paintings } from "./paintings";
+import { firstVerse } from "./verses";
 
 /**
  * The seven kandas of the Valmiki Ramayana.
@@ -60,15 +61,7 @@ export const kandas: Kanda[] = [
       { slug: "journey-with-vishwamitra", title: "Journey with Vishwamitra" },
       { slug: "the-bow-at-mithila", title: "The Bow at Mithila" },
     ],
-    verse: {
-      devanagari:
-        "मा निषाद प्रतिष्ठां त्वमगमः शाश्वतीः समाः ।\nयत्क्रौञ्चमिथुनादेकमवधीः काममोहितम् ॥",
-      transliteration:
-        "mā niṣāda pratiṣṭhāṁ tvam agamaḥ śāśvatīḥ samāḥ |\nyat krauñca-mithunād ekam avadhīḥ kāma-mohitam ||",
-      translation:
-        "O hunter, may you find no rest for endless years, for you struck down one of this pair of krauncha birds, lost in love.",
-      citation: "Valmiki Ramayana 1.2.15",
-    },
+    verse: firstVerse,
     traditionNote: {
       source: "Later tellings",
       note: "In Valmiki, Ahalya is cursed to live unseen, sustained by air, until Rama's arrival. The image of her turned to stone comes from later works such as the Adhyatma Ramayana and Tulsidas's Ramcharitmanas.",

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { getChapter } from "@/content/chapters";
 import { getAdjacentKandas } from "@/content/kandas";
 import type { Kanda } from "@/types/content";
 
@@ -8,6 +10,8 @@ import type { Kanda } from "@/types/content";
  */
 export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) {
   const { next } = getAdjacentKandas(kanda.slug);
+  const written = kanda.chapters.filter((c) => getChapter(kanda.slug, c.slug));
+  const first = written[0];
 
   return (
     <section aria-label={`${kanda.name}, in brief`} className="ground-bone py-20 sm:py-24">
@@ -30,10 +34,65 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
         </ol>
         </div>
 
-        <details className="group mt-14 border-y border-ink/25">
+
+        {/* The way in: a large, unmissable panel rather than a small link. */}
+        <div data-anim="rise" data-reveal className="group relative mt-14 overflow-hidden bg-night text-bone-soft">
+          <div className="grid items-stretch md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="relative aspect-[16/9] overflow-hidden md:aspect-auto md:min-h-[17rem]">
+              <Image
+                src={kanda.painting.src}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 440px, 100vw"
+                className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-gallery)] group-hover:scale-[1.06]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent md:bg-gradient-to-r md:from-transparent md:to-night" />
+            </div>
+
+            <div className="flex flex-col justify-center gap-5 p-7 sm:p-10">
+              <p className="label text-gold">
+                Kanda {roman} · {written.length > 0 ? `${written.length} illustrated chapters` : `${kanda.chapters.length} chapters`}
+              </p>
+              <p className="font-display text-[clamp(2.2rem,5vw,3.75rem)] leading-[0.95]">
+                Enter {kanda.name.replace(" Kanda", "")}
+                <span className="font-display italic opacity-60"> Kanda</span>
+              </p>
+              <p className="max-w-md font-display text-lg italic opacity-75">
+                {written.length > 0 ? "Read it as a story in pictures, one moment at a time." : "See the painting, the story so far and its chapters."}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                {/* The whole panel is this link's target area. */}
+                <Link
+                  href={`/kandas/${kanda.slug}`}
+                  className="label inline-flex items-center gap-3 rounded-full bg-gold px-6 py-3.5 text-night transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-bone"
+                >
+                  Enter the kanda
+                  <span aria-hidden="true" className="inline-block transition-transform duration-500 ease-[var(--ease-gallery)] group-hover:translate-x-1.5">
+                    →
+                  </span>
+                </Link>
+                {first ? (
+                  <Link
+                    href={`/kandas/${kanda.slug}/${first.slug}`}
+                    className="label relative z-10 border-b border-current pb-1 opacity-80 hover:text-gold hover:opacity-100"
+                  >
+                    or begin with Chapter 1: {first.title}
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          {/* A gold edge that draws itself, to catch the eye. */}
+          <span aria-hidden="true" data-anim="rule" className="absolute inset-x-0 top-0 h-0.5 bg-gold" />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 ring-1 ring-gold/0 transition-[box-shadow] duration-500 ring-inset group-hover:ring-gold/60" />
+        </div>
+
+        <details className="group/details mt-10 border-y border-ink/25">
           <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
             <span className="label">Read the full story</span>
-            <span aria-hidden="true" className="ml-auto font-display text-2xl leading-none transition-transform duration-500 group-open:rotate-45">
+            <span aria-hidden="true" className="ml-auto font-display text-2xl leading-none transition-transform duration-500 group-open/details:rotate-45">
               +
             </span>
           </summary>
@@ -87,9 +146,7 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
         </details>
 
         <nav aria-label={`${kanda.name} links`} className="mt-8 flex flex-wrap items-end justify-between gap-6">
-          <Link href={`/kandas/${kanda.slug}`} className="label border-b border-current pb-1 hover:opacity-60">
-            Enter {kanda.name}
-          </Link>
+          <span />
           {next ? (
             <a href={`#kanda-${next.slug}`} className="text-right hover:opacity-60">
               <span className="label block opacity-50">Next</span>

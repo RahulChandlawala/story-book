@@ -112,3 +112,41 @@ export interface Kanda {
   traditionNote?: TraditionNote;
   verse?: ScriptureVerse;
 }
+
+/** A framed view of a painting: which painting, where to look, how close. */
+export interface Frame {
+  painting: Painting;
+  focus: Focus;
+  zoom: number;
+}
+
+/**
+ * One moment of a chapter. Most are a picture and a single sentence; a few
+ * carry a verse from the text or a note on how retellings differ.
+ */
+export type Beat =
+  | { kind: "scene"; frame: Frame; text: string }
+  | { kind: "verse"; frame: Frame; verse: ScriptureVerse }
+  | { kind: "note"; frame: Frame; note: TraditionNote };
+
+export interface Chapter {
+  kanda: KandaSlug;
+  slug: string;
+  title: string;
+  /** One line under the title. */
+  summary: string;
+  cover: Frame;
+  /** Names from `characters`, shown as "who's here". */
+  cast: string[];
+  beats: Beat[];
+}
+
+/** A chapter's place in the reading order across all seven kandas. */
+export interface ReadingEntry {
+  kanda: KandaSlug;
+  kandaName: string;
+  slug: string;
+  title: string;
+  /** False until the chapter is written; its page is then not yet built. */
+  available: boolean;
+}
