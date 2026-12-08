@@ -2,26 +2,45 @@ import { NextResponse, type NextRequest } from "next/server";
 import { chapters } from "@/content/chapters";
 import { characterSlug, characters } from "@/content/characters";
 import { kandas } from "@/content/kandas";
+import { defaultLocale, splitLocale } from "@/i18n/locales";
 
-/** Every story page that exists. */
-const KNOWN = new Set([
+/** Every page that exists, without its language prefix. */
+const PAGES = new Set([
+  "/",
   ...kandas.map((k) => `/kandas/${k.slug}`),
   ...chapters.map((c) => `/kandas/${c.kanda}/${c.slug}`),
   ...characters.map((c) => `/characters/${characterSlug(c.name)}`),
 ]);
 
 /**
- * With Cache Components a page's own notFound() runs after the shell has
- * streamed, so the status is already 200. Checking the slug here first lets an
- * unknown kanda, chapter or character answer with a true 404.
+ * Routes live under app/[lang]. English is served at the root, so /kandas/bala
+ * is rendered from /en/kandas/bala; Hindi keeps its /hi prefix.
+ *
+ * Unknown pages are sent to a not-found route here, before rendering starts:
+ * with Cache Components a page's own notFound() runs after the shell has
+ * streamed, when the status is already 200.
  */
 export function proxy(request: NextRequest) {
-  const path = request.nextUrl.pathname.replace(/\/$/, "");
-  if (KNOWN.has(path)) return NextResponse.next();
-  // An unmatched route renders the site's not-found page with a 404 status.
-  return NextResponse.rewrite(new URL("/not-found", request.url));
+  const { pathname } = request.nextUrl;
+  const { lang, path } = splitLocale(pathname);
+  const url = request.nextUrl.clone();
+
+  // The default language has no prefix: /en/kandas/bala moves to /kandas/bala.
+  if (pathname === `/${defaultLocale}` || pathname.startsWith(`/${defaultLocale}/`)) {
+    url.pathname = path;
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (!PAGES.has(path)) {
+    url.pathname = `/${lang}/missing`;
+    return NextResponse.rewrite(url);
+  }
+  if (lang !== defaultLocale) return NextResponse.next();
+  url.pathname = path === "/" ? `/${lang}` : `/${lang}${path}`;
+  return NextResponse.rewrite(url);
 }
 
 export const config = {
-  matcher: ["/kandas/:path+", "/characters/:path+"],
+  // Pages only: not Next's own files, the paintings, or files such as sitemap.xml.
+  matcher: ["/((?!_next/|paintings/|.*\\.[a-zA-Z0-9]+$).*)"],
 };

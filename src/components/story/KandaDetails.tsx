@@ -1,23 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getChapter } from "@/content/chapters";
-import { getAdjacentKandas } from "@/content/kandas";
+import { chapterHref } from "@/components/chapter/ChapterParts";
+import { library } from "@/i18n/server";
 import type { Kanda } from "@/types/content";
 
 /**
  * What follows each painted scene: the kanda's arc as four beats on a line,
  * and everything longer folded away behind "Read the full story".
  */
-export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) {
+export async function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) {
+  const { ui: t, href, getChapter, getAdjacentKandas } = await library();
   const { next } = getAdjacentKandas(kanda.slug);
+  const [enterMain, enterRest] = t.kanda.enter(kanda.short);
   const written = kanda.chapters.filter((c) => getChapter(kanda.slug, c.slug));
   const first = written[0];
 
   return (
-    <section aria-label={`${kanda.name}, in brief`} className="ground-bone relative z-10 py-20 sm:py-24">
+    <section aria-label={t.kanda.inBrief(kanda.name)} className="ground-bone relative z-10 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <p data-anim="rise" data-reveal className="label opacity-60">
-          Kanda {roman} · in four moments
+          {t.kanda.inFourMoments(roman)}
         </p>
 
         {/* The arc: four beats along a drawn line */}
@@ -51,33 +53,33 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
 
             <div className="flex flex-col justify-center gap-5 p-7 sm:p-10">
               <p className="label text-gold">
-                Kanda {roman} · {written.length > 0 ? `${written.length} illustrated chapters` : `${kanda.chapters.length} chapters`}
+                {t.kanda.numbered(roman)} · {written.length > 0 ? t.kanda.illustratedChapters(written.length) : t.kanda.chapterCount(kanda.chapters.length)}
               </p>
               <p className="font-display text-[clamp(2.2rem,5vw,3.75rem)] leading-[0.95]">
-                Enter {kanda.name.replace(" Kanda", "")}
-                <span className="font-display italic opacity-60"> Kanda</span>
+                {enterMain}
+                <span className="font-display italic opacity-60">{enterRest}</span>
               </p>
               <p className="max-w-md font-display text-lg italic opacity-75">
-                {written.length > 0 ? "Read it as a story in pictures, one moment at a time." : "See the painting, the story so far and its chapters."}
+                {written.length > 0 ? t.kanda.readAsStory : t.kanda.seeOverview}
               </p>
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 {/* The whole panel is this link's target area. */}
                 <Link
-                  href={`/kandas/${kanda.slug}`}
+                  href={href(`/kandas/${kanda.slug}`)}
                   className="label inline-flex items-center gap-3 rounded-full bg-gold px-6 py-3.5 text-night transition-colors after:absolute after:inset-0 after:content-[''] hover:bg-bone"
                 >
-                  Enter the kanda
+                  {t.kanda.enterKanda}
                   <span aria-hidden="true" className="inline-block transition-transform duration-500 ease-[var(--ease-gallery)] group-hover:translate-x-1.5">
                     →
                   </span>
                 </Link>
                 {first ? (
                   <Link
-                    href={`/kandas/${kanda.slug}/${first.slug}`}
+                    href={href(chapterHref(kanda.slug, first.slug))}
                     className="label relative z-10 border-b border-current pb-1 opacity-80 hover:text-gold hover:opacity-100"
                   >
-                    or begin with Chapter 1: {first.title}
+                    {t.kanda.beginWith(first.title)}
                   </Link>
                 ) : null}
               </div>
@@ -91,7 +93,7 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
 
         <details className="group/details mt-10 border-y border-ink/25">
           <summary className="flex cursor-pointer list-none items-center gap-4 py-4 [&::-webkit-details-marker]:hidden">
-            <span className="label">Read the full story</span>
+            <span className="label">{t.kanda.fullStory}</span>
             <span aria-hidden="true" className="ml-auto font-display text-2xl leading-none transition-transform duration-500 group-open/details:rotate-45">
               +
             </span>
@@ -123,7 +125,7 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
                     </p>
                     <p className="mt-2 font-display text-sm italic whitespace-pre-line opacity-70">{kanda.verse.transliteration}</p>
                     <p className="mt-3 text-sm">
-                      <span className="label mr-2 opacity-50">Translation</span>
+                      <span className="label mr-2 opacity-50">{t.kanda.translation}</span>
                       {kanda.verse.translation}
                     </p>
                   </blockquote>
@@ -133,23 +135,23 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
 
               {kanda.traditionNote ? (
                 <div className="mb-10 border-l border-ink/30 pl-4 text-sm leading-relaxed">
-                  <p className="label opacity-60">Across traditions · {kanda.traditionNote.source}</p>
+                  <p className="label opacity-60">{t.kanda.acrossTraditions(kanda.traditionNote.source)}</p>
                   <p className="mt-2">{kanda.traditionNote.note}</p>
                 </div>
               ) : null}
 
               <p className="label opacity-60">
-                {kanda.setting} · {kanda.sargas} sargas
+                {kanda.setting} · {t.kanda.sargas(kanda.sargas)}
               </p>
             </div>
           </div>
         </details>
 
-        <nav aria-label={`${kanda.name} links`} className="mt-8 flex flex-wrap items-end justify-between gap-6">
+        <nav aria-label={t.kanda.links(kanda.name)} className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <span />
           {next ? (
             <a href={`#kanda-${next.slug}`} className="text-right hover:opacity-60">
-              <span className="label block opacity-50">Next</span>
+              <span className="label block opacity-50">{t.kanda.next}</span>
               <span className="font-display text-lg italic">{next.name}</span>
             </a>
           ) : null}

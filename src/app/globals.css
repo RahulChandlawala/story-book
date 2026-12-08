@@ -18,8 +18,9 @@
 }
 
 @theme inline {
-  --font-display: var(--font-bodoni), "Bodoni Moda", Didot, serif;
-  --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  /* Each Latin face is followed by a Devanagari one, used only for Hindi text. */
+  --font-display: var(--font-bodoni), "Bodoni Moda", Didot, var(--font-tiro-hindi), serif;
+  --font-sans: var(--font-montserrat), "Montserrat", var(--font-mukta), system-ui, sans-serif;
   --font-sanskrit: var(--font-tiro), "Tiro Devanagari Sanskrit", serif;
 
   --ease-gallery: cubic-bezier(0.76, 0, 0.24, 1);
@@ -112,4 +113,29 @@ html.lenis body {
 .split-c-mask {
   padding: 0.08em 0.06em 0.16em;
   margin: -0.08em -0.06em -0.16em;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Hindi. Unlayered, so these win over Tailwind's utility classes.
+   ────────────────────────────────────────────────────────────── */
+/* Devanagari has no capitals, and letter-spacing pulls its joined letters apart. */
+:lang(hi) .label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+/* Vowel signs reach well above and below the line: give display type room. */
+:lang(hi) .font-display {
+  line-height: 1.35;
+}
+/* No slanted Devanagari: it has no true italic tradition. */
+:lang(hi) .italic,
+:lang(hi) .font-display {
+  font-style: normal;
+}
+:lang(hi) .split-w-mask {
+  padding: 0.32em 0.06em 0.4em;
+  margin: -0.32em -0.06em -0.4em;
+}
+:lang(hi) svg text {
+  letter-spacing: 0;
 }

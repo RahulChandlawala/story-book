@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { library } from "@/i18n/server";
 import type { Kanda } from "@/types/content";
 
 /**
@@ -10,7 +11,8 @@ import type { Kanda } from "@/types/content";
  *
  * Without motion the stage unpins and the captions sit as a list below.
  */
-export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
+export async function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
+  const { ui: t } = await library();
   const { painting, shots } = kanda;
   const ratio = painting.width / painting.height;
   const stageVars = { "--scene-h": `${(shots.length + 1.2) * 100}svh` } as CSSProperties;
@@ -44,16 +46,16 @@ export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
 
         {/* Title card */}
         <div data-scene-title className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <p className="label opacity-80">Kanda {roman}</p>
+          <p className="label opacity-80">{t.kanda.numbered(roman)}</p>
           <h3 className="mt-4 font-display text-[clamp(4rem,14vw,12rem)] leading-[0.85]">
-            {kanda.name.replace(" Kanda", "")}
+            {kanda.short}
           </h3>
           <p className="mt-4 font-display text-[clamp(1.1rem,2vw,1.6rem)] italic opacity-90">{kanda.meaning}</p>
-          <p lang="sa" className="mt-3 font-sanskrit text-xl text-gold">
-            {kanda.devanagari}
+          <p lang={kanda.alt.lang} className="mt-3 font-sanskrit text-xl text-gold">
+            {kanda.alt.text}
           </p>
           <p aria-hidden="true" className="label absolute bottom-8 opacity-60 motion-reduce:hidden">
-            Scroll
+            {t.kanda.scroll}
           </p>
         </div>
 

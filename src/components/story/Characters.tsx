@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { characterSides, characterSlug, characters } from "@/content/characters";
+import { library } from "@/i18n/server";
 import { cropStyle } from "@/lib/crop";
 import type { Character, CharacterSide } from "@/types/content";
 
@@ -14,11 +14,11 @@ export const SIDE_ACCENT: Record<CharacterSide, { text: string; ring: string }> 
 /** The arch frame's width / height. */
 export const FRAME = 3 / 4;
 
-function Portrait({ c }: { c: Character }) {
+function Portrait({ c, href }: { c: Character; href: string }) {
   const accent = SIDE_ACCENT[c.side];
   return (
     <li data-anim="arch" data-reveal className="group w-[calc(50%-0.625rem)] text-center sm:w-40 lg:w-[8.5rem]">
-      <Link href={`/characters/${characterSlug(c.name)}`} className="block outline-offset-8">
+      <Link href={href} className="block outline-offset-8">
         <div
           data-arch-frame
           className={`relative mx-auto aspect-[3/4] w-full overflow-hidden bg-night-soft ring-1 ring-offset-4 ring-offset-bone ${accent.ring}`}
@@ -42,8 +42,8 @@ function Portrait({ c }: { c: Character }) {
         </div>
         <div data-arch-text>
           <p className="mt-4 font-display text-xl transition-opacity group-hover:opacity-70 sm:text-2xl">{c.name}</p>
-          <p lang="sa" className={`font-sanskrit ${accent.text}`}>
-            {c.devanagari}
+          <p lang={c.alt.lang} className={`font-sanskrit ${accent.text}`}>
+            {c.alt.text}
           </p>
           <p className="label mt-1 opacity-60">{c.role}</p>
         </div>
@@ -56,18 +56,19 @@ function Portrait({ c }: { c: Character }) {
  * Who's who, cropped straight from the paintings and sorted into the three
  * camps of the story: Rama's family, his allies, and Lanka.
  */
-export function Characters() {
+export async function Characters() {
+  const { ui: t, href, characters, sides } = await library();
   return (
     <section id="epic" aria-labelledby="characters-title" className="ground-bone py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <h2 id="characters-title" className="text-center font-display leading-none">
-          <span className="block text-2xl italic">the</span>{" "}
+          <span className="block text-2xl italic">{t.characters.before}</span>{" "}
           <span data-anim="drift" data-drift="3" data-split="chars" data-reveal className="block text-[clamp(3rem,10vw,8rem)] uppercase">
-            Characters
+            {t.characters.title}
           </span>
         </h2>
 
-        {characterSides.map((side) => {
+        {sides.map((side) => {
           const cast = characters.filter((c) => c.side === side.id);
           return (
             <section key={side.id} aria-labelledby={`side-${side.id}`} className="mt-20 first-of-type:mt-16">
@@ -75,15 +76,15 @@ export function Characters() {
                 <h3 id={`side-${side.id}`} className="shrink-0 font-display text-3xl italic sm:text-4xl">
                   {side.title}
                 </h3>
-                <span lang="sa" className={`shrink-0 font-sanskrit text-xl ${SIDE_ACCENT[side.id].text}`}>
-                  {side.devanagari}
+                <span lang={side.alt.lang} className={`shrink-0 font-sanskrit text-xl ${SIDE_ACCENT[side.id].text}`}>
+                  {side.alt.text}
                 </span>
                 <div aria-hidden="true" data-anim="rule" className="h-px flex-1 bg-ink/30" />
                 <span className="label shrink-0 opacity-50">{String(cast.length).padStart(2, "0")}</span>
               </div>
               <ul className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-12">
                 {cast.map((c) => (
-                  <Portrait key={c.name} c={c} />
+                  <Portrait key={c.id} c={c} href={href(`/characters/${c.slug}`)} />
                 ))}
               </ul>
             </section>

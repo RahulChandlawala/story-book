@@ -1,10 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { Locale } from "@/i18n/locales";
 
 /** Where the reader left off, enough to link back without loading content. */
 export interface LastRead {
   id: string;
+  /** The edition it was read in; entries saved before Hindi existed are English. */
+  lang?: Locale;
   href: string;
   title: string;
   kandaName: string;
@@ -78,6 +81,6 @@ export function markRead(id: string) {
 
 export function setLastRead(last: LastRead) {
   const current = load();
-  if (current.last?.id === last.id) return;
+  if (current.last?.id === last.id && current.last.lang === last.lang) return;
   save({ ...current, last });
 }

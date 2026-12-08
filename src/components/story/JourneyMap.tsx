@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { exileRoute, journeyStart, lankaOutline, mainlandOutline, mithila } from "@/content/journey";
+import { lankaOutline, mainlandOutline } from "@/content/journey";
+import { library } from "@/i18n/server";
 import type { JourneyStop } from "@/types/content";
 
 /* Equirectangular projection: 50 units per degree, framed on 72–88°E, 6–28°N. */
@@ -62,7 +63,10 @@ function Step({ children }: { children: ReactNode }) {
  * Mithila first, then the long road of exile south to Lanka, Sita's
  * abduction in red, and the flight home in gold.
  */
-export function JourneyMap() {
+export async function JourneyMap() {
+  const { ui, journey } = await library();
+  const t = ui.journey;
+  const { start: journeyStart, mithila, route: exileRoute } = journey;
   const stops = [journeyStart, ...exileRoute];
   const lanka = exileRoute.find((s) => s.id === "lanka");
 
@@ -78,23 +82,25 @@ export function JourneyMap() {
         <div className="mx-auto grid h-full max-w-6xl items-center gap-6 px-6 pt-[var(--header-h)] md:grid-cols-[1fr_1.2fr]">
           <div className="pt-6 md:pt-0">
             <h2 id="journey-title" className="font-display leading-none">
-              <span className="block text-2xl italic">the</span>{" "}
-              <span data-split="chars" data-reveal className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">Journey</span>
+              <span className="block text-2xl italic">{t.before}</span>{" "}
+              <span data-split="chars" data-reveal className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">
+                {t.title}
+              </span>
             </h2>
-            <p className="label mt-4 opacity-70">Ayodhya to Lanka, and home again</p>
-            <ul className="mt-8 hidden space-y-2 md:block" aria-label="Legend">
+            <p className="label mt-4 opacity-70">{t.subtitle}</p>
+            <ul className="mt-8 hidden space-y-2 md:block" aria-label={t.legend}>
               <li className="label flex items-center gap-3 opacity-80">
-                <span className="h-px w-8 bg-bone-soft" /> Rama&rsquo;s road
+                <span className="h-px w-8 bg-bone-soft" /> {t.ramasRoad}
               </li>
               <li className="label flex items-center gap-3 opacity-80">
-                <span className="h-px w-8 bg-kumkum" /> Sita carried away
+                <span className="h-px w-8 bg-kumkum" /> {t.sitaTaken}
               </li>
               <li className="label flex items-center gap-3 opacity-80">
-                <span className="h-px w-8 bg-gold" /> The flight home
+                <span className="h-px w-8 bg-gold" /> {t.flightHome}
               </li>
             </ul>
             <p className="mt-10 hidden max-w-xs text-xs opacity-50 md:block">
-              Places as traditionally identified; the map is schematic, and Lanka&rsquo;s location is debated.
+              {t.note}
             </p>
           </div>
 
@@ -102,7 +108,7 @@ export function JourneyMap() {
             viewBox={`0 0 ${W} ${H}`}
             className="mx-auto h-[min(78svh,100%)] w-auto max-w-full"
             role="img"
-            aria-label={`Map of Rama's journey: ${stops.map((s) => `${s.place}, ${s.event}`).join("; ")}; then the flight home to Ayodhya.`}
+            aria-label={t.mapLabel(stops.map((s) => `${s.place}, ${s.event}`).join("; "))}
           >
             {/* Land */}
             <g fill="#1c1916" stroke="#e6e1d8" strokeOpacity="0.25" strokeWidth="1.5">
@@ -145,10 +151,10 @@ export function JourneyMap() {
                   <path data-journey-path data-journey-home d={line(lanka, journeyStart, -260)} stroke="#a88449" strokeWidth="3" />
                   <g data-journey-stop>
                     <text x="628" y="530" textAnchor="start" className="fill-gold font-display italic" fontSize="32">
-                      Home
+                      {t.home}
                     </text>
                     <text x="628" y="558" textAnchor="start" className="fill-gold/80 font-sans uppercase" fontSize="15" letterSpacing="3">
-                      after fourteen years
+                      {t.homeSub}
                     </text>
                   </g>
                 </Step>

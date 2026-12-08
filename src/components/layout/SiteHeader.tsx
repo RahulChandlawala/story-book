@@ -1,12 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { kandas } from "@/content/kandas";
-import { site } from "@/content/site";
 import { getLenis, scrollToHash } from "@/lib/smooth-scroll";
 import { ContinueReading } from "@/components/chapter/ProgressMarks";
+import { usePage } from "@/i18n/client";
+import { localePath } from "@/i18n/locales";
+import { ui } from "@/i18n/ui";
+import type { AltName } from "@/types/content";
+
+export interface NavItem {
+  /** The home page section it scrolls to. */
+  id: string;
+  label: string;
+  href: string;
+}
+
+export interface MenuKanda {
+  slug: string;
+  short: string;
+  alt: AltName;
+}
 
 /** A drawn bow: the site's emblem. */
 function BowMark({ className }: { className?: string }) {
@@ -21,8 +35,6 @@ function BowMark({ className }: { className?: string }) {
     </svg>
   );
 }
-
-const SECTION_IDS = site.nav.map((item) => item.href.split("#")[1]);
 
 /** Pages that open on the light bone ground rather than a dark painting. */
 const LIGHT_TOP = /^\/(characters|kandas)\/[^/]+\/?$/;
@@ -39,8 +51,10 @@ function sectionOf(pathname: string): string | null {
  * a floating glass bar with a gold progress line. It slips away while
  * scrolling down and returns on the way back up.
  */
-export function SiteHeader() {
-  const pathname = usePathname();
+export function SiteHeader({ nav, kandas }: { nav: NavItem[]; kandas: MenuKanda[] }) {
+  const { lang, path } = usePage();
+  const t = ui[lang];
+  const other = t.switcher.lang;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -75,7 +89,7 @@ export function SiteHeader() {
 
   // Which section is on screen, for the active link marker.
   useEffect(() => {
-    const sections = SECTION_IDS.map((id) => (id ? document.getElementById(id) : null)).filter(
+    const sections = nav.map((item) => document.getElementById(item.id)).filter(
       (el): el is HTMLElement => el !== null,
     );
     if (!sections.length) return;
@@ -87,7 +101,7 @@ export function SiteHeader() {
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [path, nav]);
 
   // Menu open: freeze the page and listen for Escape.
   useEffect(() => {
@@ -115,8 +129,8 @@ export function SiteHeader() {
 
   const solid = scrolled || open;
   // Transparent over a light page: dark text, so the bar stays readable.
-  const overLight = !solid && LIGHT_TOP.test(pathname);
-  const current = pathname === "/" ? active : sectionOf(pathname);
+  const overLight = !solid && LIGHT_TOP.test(path);
+  const current = path === "/" ? active : sectionOf(path);
 
   return (
     <>
@@ -134,23 +148,23 @@ export function SiteHeader() {
           }`}
         >
           <Link
-            href="/"
-            onClick={(e) => go(e, "/#main")}
-            aria-label="Ramayana, home"
+            href={localePath(lang, "/")}
+            onClick={(e) => go(e, localePath(lang, "/#main"))}
+            aria-label={t.homeLabel}
             className="group flex items-center gap-3"
           >
             <BowMark className="h-7 w-7 text-gold transition-transform duration-700 ease-[var(--ease-gallery)] group-hover:rotate-[-12deg]" />
             <span className="flex flex-col leading-none">
-              <span className="font-display text-lg tracking-[0.28em] uppercase">Ramayana</span>
-              <span lang="sa" className="font-sanskrit text-xs text-gold/80">
-                रामायणम्
+              <span className={`font-display text-lg uppercase ${lang === "en" ? "tracking-[0.28em]" : ""}`}>{t.site.name}</span>
+              <span lang={t.brandAlt.lang} className="font-sanskrit text-xs text-gold/80">
+                {t.brandAlt.text}
               </span>
             </span>
           </Link>
 
           <ul className="ml-auto hidden items-center gap-1 lg:flex">
-            {site.nav.map((item) => {
-              const isActive = current === item.href.split("#")[1];
+            {nav.map((item) => {
+              const isActive = current === item.id;
               return (
                 <li key={item.href}>
                   <Link
@@ -180,16 +194,29 @@ export function SiteHeader() {
             })}
           </ul>
 
+          {/* A full page load: the other language has its own root layout. */}
+          <a
+            href={localePath(other, path)}
+            hrefLang={other}
+            lang={other}
+            title={t.switcher.title}
+            className={`ml-auto rounded-full px-3 py-2 transition-colors hover:text-gold lg:ml-1 ${
+              other === "hi" ? "font-sans text-sm" : "label"
+            } ${overLight ? "text-ink/70" : "text-bone-soft/80"}`}
+          >
+            {t.switcher.label}
+          </a>
+
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className={`ml-auto flex items-center gap-3 rounded-full border py-2 pr-3 pl-4 transition-colors hover:border-gold hover:text-gold lg:ml-2 ${
+            className={`flex items-center gap-3 rounded-full border py-2 pr-3 pl-4 transition-colors hover:border-gold hover:text-gold ${
               overLight ? "border-ink/25" : "border-bone-soft/25"
             }`}
           >
-            <span className="label">{open ? "Close" : "Menu"}</span>
+            <span className="label">{open ? t.menu.close : t.menu.open}</span>
             <span aria-hidden="true" className="relative block h-3 w-5">
               <span
                 className={`absolute left-0 h-px w-full bg-current transition-all duration-500 ease-[var(--ease-gallery)] ${
@@ -230,9 +257,9 @@ export function SiteHeader() {
       >
         <div className="mx-auto grid min-h-full max-w-6xl content-center gap-12 px-6 pt-28 pb-14 md:grid-cols-[1fr_2fr]">
           <div>
-            <p className="label text-gold">Explore</p>
+            <p className="label text-gold">{t.menu.explore}</p>
             <ul className="mt-6 space-y-4">
-              {site.nav.map((item, i) => (
+              {nav.map((item, i) => (
                 <li
                   key={item.href}
                   className={`transition-all duration-700 ease-[var(--ease-gallery)] ${
@@ -258,16 +285,16 @@ export function SiteHeader() {
                 style={{ transitionDelay: open ? `${300 + i * 60}ms` : "0ms" }}
               >
                 <Link
-                  href={`/#kanda-${k.slug}`}
-                  onClick={(e) => go(e, `/#kanda-${k.slug}`)}
+                  href={localePath(lang, `/#kanda-${k.slug}`)}
+                  onClick={(e) => go(e, localePath(lang, `/#kanda-${k.slug}`))}
                   className="group flex items-baseline gap-6 py-4 transition-colors hover:text-gold"
                 >
                   <span className="label w-8 opacity-50">{String(i + 1).padStart(2, "0")}</span>
                   <span className="font-display text-2xl uppercase transition-transform duration-500 ease-[var(--ease-gallery)] group-hover:translate-x-3 sm:text-4xl">
-                    {k.name.replace(" Kanda", "")}
+                    {k.short}
                   </span>
-                  <span lang="sa" className="ml-auto hidden font-sanskrit text-lg text-gold sm:inline">
-                    {k.devanagari}
+                  <span lang={k.alt.lang} className="ml-auto hidden font-sanskrit text-lg text-gold sm:inline">
+                    {k.alt.text}
                   </span>
                 </Link>
               </li>

@@ -1,4 +1,4 @@
-import type { Character, CharacterSide } from "@/types/content";
+import type { CharacterSide, CharacterSource } from "@/types/content";
 import { paintings } from "./paintings";
 
 /**
@@ -6,7 +6,7 @@ import { paintings } from "./paintings";
  * reader meets them as the artists painted them. `focus` is the face's
  * position in the painting (0–1 on each axis), measured against the image.
  */
-export const characters: Character[] = [
+export const characters: CharacterSource[] = [
   // Ayodhya: Rama's family.
   {
     name: "Rama",
@@ -218,9 +218,6 @@ export const characterSlug = (name: string) =>
     .toLowerCase()
     .replace(/[^a-z]+/g, "-")
     .replace(/^-|-$/g, "");
-
-export const getCharacter = (slug: string) =>
-  characters.find((c) => characterSlug(c.name) === slug);
 
 /** The three camps, in the order the story meets them. */
 export const characterSides: {

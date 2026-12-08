@@ -1,7 +1,9 @@
-import { paintings } from "@/content/paintings";
 import type { Painting } from "@/types/content";
+import { library } from "@/i18n/server";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { ui, paintings } = await library();
+  const t = ui.footer;
   const credits: Painting[] = Object.values(paintings);
   return (
     <footer id="sources" className="border-t border-bone/20 bg-night text-bone-soft">
@@ -9,17 +11,12 @@ export function SiteFooter() {
         <div className="grid gap-14 md:grid-cols-2">
           <div>
             <h2 className="font-display text-5xl">
-              Sources{" "}<span className="ml-2 label align-top text-[0.6rem] opacity-60">and credits</span>
+              {t.sources}{" "}<span className="ml-2 label align-top text-[0.6rem] opacity-60">{t.credits}</span>
             </h2>
-            <p className="mt-8 max-w-md text-sm leading-relaxed opacity-80">
-              This telling follows the Valmiki Ramayana. The summaries are our own retellings, not
-              translations; verses quoted in Sanskrit carry their kanda, sarga and verse number. Where
-              later or regional traditions such as the Ramcharitmanas or the Kamba Ramayanam tell an
-              episode differently, we say so in a separate note.
-            </p>
+            <p className="mt-8 max-w-md text-sm leading-relaxed opacity-80">{t.about}</p>
           </div>
           <div>
-            <p className="label opacity-60">Paintings</p>
+            <p className="label opacity-60">{t.paintings}</p>
             <ul className="mt-5 space-y-2 text-sm">
               {credits.map((p) => (
                 <li key={p.src} className="flex flex-wrap gap-x-2 border-b border-bone/10 pb-2">
@@ -33,7 +30,7 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-xs opacity-50">All paintings are in the public domain, via Wikimedia Commons.</p>
+            <p className="mt-4 text-xs opacity-50">{t.licence}</p>
           </div>
         </div>
         <p lang="sa" className="mt-20 text-center font-sanskrit text-xl text-gold">

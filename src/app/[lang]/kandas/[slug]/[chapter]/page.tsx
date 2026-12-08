@@ -5,8 +5,9 @@ import { ChapterEnd, ChapterHero, ChapterRail, chapterHref } from "@/components/
 import { ChapterStory } from "@/components/chapter/ChapterStory";
 import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { ChapterKeys } from "@/components/chapter/ProgressMarks";
-import { chapters, getChapter, getChapterNeighbours } from "@/content/chapters";
-import { getKanda } from "@/content/kandas";
+import { chapters } from "@/content/chapters";
+import { alternates } from "@/i18n/metadata";
+import { library } from "@/i18n/server";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
 
 /** Only written chapters are built; any other path renders the 404 page. */
@@ -14,21 +15,23 @@ export function generateStaticParams() {
   return chapters.map((c) => ({ slug: c.kanda, chapter: c.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/kandas/[slug]/[chapter]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/kandas/[slug]/[chapter]">): Promise<Metadata> {
   const { slug, chapter: chapterSlug } = await params;
+  const { lang, ui: t, getChapter, getKanda } = await library();
   const chapter = getChapter(slug, chapterSlug);
   const kanda = getKanda(slug);
   if (!chapter || !kanda) return {};
-  const path = `/kandas/${kanda.slug}/${chapter.slug}`;
+  const path = chapterHref(kanda.slug, chapter.slug);
   const painting = chapter.cover.painting;
+  const links = alternates(lang, path);
   return {
-    title: `${chapter.title} · ${kanda.name}`,
+    title: t.chapter.metaTitle(chapter.title, kanda.name),
     description: chapter.summary,
-    alternates: { canonical: path },
+    alternates: links,
     openGraph: {
       type: "article",
-      url: path,
-      title: `${chapter.title}, from the ${kanda.name}`,
+      url: links.canonical,
+      title: t.chapter.ogTitle(chapter.title, kanda.name),
       description: chapter.summary,
       images: [{ url: painting.src, width: painting.width, height: painting.height, alt: painting.alt }],
     },
@@ -39,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/kandas/[slug]/[ch
  * One chapter, told mostly in pictures: a cover, a scroll story of short
  * moments over the paintings, and a way on to the next chapter.
  */
-export default function ChapterPage({ params }: PageProps<"/kandas/[slug]/[chapter]">) {
+export default function ChapterPage({ params }: PageProps<"/[lang]/kandas/[slug]/[chapter]">) {
   return (
     <Suspense fallback={<div className="min-h-svh bg-night" />}>
       <ChapterContent params={params} />
@@ -47,17 +50,18 @@ export default function ChapterPage({ params }: PageProps<"/kandas/[slug]/[chapt
   );
 }
 
-type Params = PageProps<"/kandas/[slug]/[chapter]">["params"];
+type Params = PageProps<"/[lang]/kandas/[slug]/[chapter]">["params"];
 
 async function ChapterContent({ params }: { params: Params }) {
   const { slug, chapter: chapterSlug } = await params;
+  const { lang, href: to, getChapter, getKanda, getChapterNeighbours } = await library();
   const chapter = getChapter(slug, chapterSlug);
   const kanda = getKanda(slug);
   if (!chapter || !kanda) notFound();
 
   const number = kanda.chapters.findIndex((c) => c.slug === chapter.slug) + 1;
   const { prev, next } = getChapterNeighbours(kanda.slug, chapter.slug);
-  const href = chapterHref(kanda.slug, chapter.slug);
+  const href = to(chapterHref(kanda.slug, chapter.slug));
 
   return (
     <article>
@@ -66,9 +70,10 @@ async function ChapterContent({ params }: { params: Params }) {
           "@type": "Article",
           headline: chapter.title,
           description: chapter.summary,
+          inLanguage: lang,
           url: absolute(href),
           image: absolute(chapter.cover.painting.src),
-          isPartOf: { "@type": "CreativeWorkSeries", name: kanda.name, url: absolute(`/kandas/${kanda.slug}`) },
+          isPartOf: { "@type": "CreativeWorkSeries", name: kanda.name, url: absolute(to(`/kandas/${kanda.slug}`)) },
           isBasedOn: ramayana,
           about: chapter.cast.map((name) => ({ "@type": "Person", name })),
         }}
@@ -78,8 +83,8 @@ async function ChapterContent({ params }: { params: Params }) {
       <ChapterStory chapter={chapter} kandaName={kanda.name} href={href} />
       <ChapterEnd chapter={chapter} kanda={kanda} prev={prev} next={next} />
       <ChapterKeys
-        prev={prev?.available ? chapterHref(prev.kanda, prev.slug) : undefined}
-        next={next ? (next.available ? chapterHref(next.kanda, next.slug) : `/kandas/${next.kanda}`) : undefined}
+        prev={prev?.available ? to(chapterHref(prev.kanda, prev.slug)) : undefined}
+        next={next ? to(next.available ? chapterHref(next.kanda, next.slug) : `/kandas/${next.kanda}`) : undefined}
       />
       <AnimationDirector />
     </article>

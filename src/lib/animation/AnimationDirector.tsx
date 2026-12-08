@@ -206,7 +206,9 @@ function sceneCamera(scene: HTMLElement) {
  * arrive. Masks are padded in globals.css so descenders survive.
  */
 function splitReveal(el: HTMLElement) {
-  const chars = el.dataset.split === "chars";
+  // Letter by letter only in Latin script: Devanagari letters join into
+  // clusters, and splitting them apart would break the words.
+  const chars = el.dataset.split === "chars" && el.closest(":lang(hi)") === null;
   const split = SplitText.create(el, {
     type: chars ? "words,chars" : "words",
     mask: chars ? "chars" : "words",

@@ -1,4 +1,4 @@
-import type { Kanda, KandaSlug } from "@/types/content";
+import type { KandaSource } from "@/types/content";
 import { paintings } from "./paintings";
 import { firstVerse } from "./verses";
 
@@ -10,7 +10,7 @@ import { firstVerse } from "./verses";
  * recension (e.g. Gita Press); other recensions number them differently.
  * Where later or regional tellings differ, a `traditionNote` says so.
  */
-export const kandas: Kanda[] = [
+export const kandas: KandaSource[] = [
   {
     slug: "bala",
     order: 1,
@@ -398,15 +398,3 @@ export const kandas: Kanda[] = [
     },
   },
 ];
-
-export function getKanda(slug: string): Kanda | undefined {
-  return kandas.find((k) => k.slug === slug);
-}
-
-export function getAdjacentKandas(slug: KandaSlug): {
-  previous: Kanda | undefined;
-  next: Kanda | undefined;
-} {
-  const index = kandas.findIndex((k) => k.slug === slug);
-  return { previous: kandas[index - 1], next: kandas[index + 1] };
-}

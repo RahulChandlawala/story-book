@@ -8,6 +8,8 @@ import { cropStyle } from "@/lib/crop";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { markRead, setLastRead } from "@/lib/reading-progress";
 import { getLenis } from "@/lib/smooth-scroll";
+import { usePage, useUi } from "@/i18n/client";
+import type { UI } from "@/i18n/ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -29,7 +31,7 @@ function frameFor(painting: Painting, beats: Beat[], active: number): Frame {
   return (ahead ?? behind ?? beats[0]).frame;
 }
 
-function BeatText({ beat }: { beat: Beat }) {
+function BeatText({ beat, t }: { beat: Beat; t: UI }) {
   switch (beat.kind) {
     case "scene":
       return (
@@ -40,19 +42,19 @@ function BeatText({ beat }: { beat: Beat }) {
     case "verse":
       return (
         <figure>
-          <p data-beat-part className="label text-gold">The first shloka</p>
+          <p data-beat-part className="label text-gold">{t.chapter.firstShloka}</p>
           <blockquote data-beat-part lang="sa" className="mt-4 font-sanskrit text-[clamp(1.4rem,2.6vw,2rem)] leading-relaxed whitespace-pre-line text-gold">
             {beat.verse.devanagari}
           </blockquote>
           <p data-beat-part className="mt-4 text-sm whitespace-pre-line italic opacity-70">{beat.verse.transliteration}</p>
           <p data-beat-part className="mt-4 font-display text-xl leading-snug">“{beat.verse.translation}”</p>
-          <figcaption data-beat-part className="label mt-4 opacity-60">{beat.verse.citation} · translation ours</figcaption>
+          <figcaption data-beat-part className="label mt-4 opacity-60">{beat.verse.citation} · {t.chapter.translationOurs}</figcaption>
         </figure>
       );
     case "note":
       return (
         <aside data-beat-part className="border-l-2 border-kumkum pl-5">
-          <p className="label text-kumkum">How retellings differ · {beat.note.source}</p>
+          <p className="label text-kumkum">{t.chapter.retellingsDiffer(beat.note.source)}</p>
           <p className="mt-3 text-base leading-relaxed sm:text-lg">{beat.note.note}</p>
         </aside>
       );
@@ -75,6 +77,8 @@ export function ChapterStory({
   href: string;
 }) {
   const { beats } = chapter;
+  const { lang } = usePage();
+  const t = useUi();
   const id = `${chapter.kanda}/${chapter.slug}`;
   const [active, setActive] = useState(0);
   // Counts arrivals at a beat, so returning to the same beat replays its entrance.
@@ -115,9 +119,9 @@ export function ChapterStory({
 
   // Remember the place; finishing the last beat counts as reading the chapter.
   useEffect(() => {
-    setLastRead({ id, href, title: chapter.title, kandaName });
+    setLastRead({ id, lang, href, title: chapter.title, kandaName });
     if (active === beats.length - 1) markRead(id);
-  }, [active, beats.length, chapter.title, href, id, kandaName]);
+  }, [active, beats.length, chapter.title, href, id, kandaName, lang]);
 
   // The arriving beat's words rise out of a mask; verses and notes fade up line by line.
   useGSAP(
@@ -159,7 +163,7 @@ export function ChapterStory({
   };
 
   return (
-    <section aria-label={`${chapter.title}, in ${beats.length} moments`} data-mood={chapter.kanda} className="relative bg-night md:grid md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+    <section aria-label={t.chapter.storyLabel(chapter.title, beats.length)} data-mood={chapter.kanda} className="relative bg-night md:grid md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
       <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden bg-night md:self-start">
         {/* The paintings are decorative: every beat's text stands on its own. */}
         <div aria-hidden="true" className="absolute inset-0">
@@ -201,14 +205,14 @@ export function ChapterStory({
         </div>
 
         {/* Jump to any moment. */}
-        <nav aria-label="Moments in this chapter" className="absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 md:block">
+        <nav aria-label={t.chapter.momentsNav} className="absolute top-1/2 left-4 z-20 hidden -translate-y-1/2 md:block">
           <ol className="flex flex-col gap-2.5">
             {beats.map((_, i) => (
               <li key={i}>
                 <button
                   type="button"
                   onClick={() => goTo(i)}
-                  aria-label={`Moment ${i + 1}`}
+                  aria-label={t.chapter.moment(i + 1)}
                   aria-current={i === active ? "step" : undefined}
                   className={`block h-2 w-2 rounded-full border border-bone/70 transition-all duration-500 ${
                     i === active ? "scale-125 bg-gold" : i < active ? "bg-bone/70" : "bg-transparent"
@@ -238,9 +242,9 @@ export function ChapterStory({
               <p data-beat-label className="label mb-4 text-gold">
                 {pad(i + 1)} / {pad(beats.length)}
               </p>
-              <BeatText beat={beat} />
+              <BeatText beat={beat} t={t} />
               {(i === 0 || beat.frame.painting.src !== beats[i - 1].frame.painting.src) && (
-                <p className="sr-only">Illustration: {beat.frame.painting.alt}</p>
+                <p className="sr-only">{t.chapter.illustration(beat.frame.painting.alt)}</p>
               )}
             </div>
           </li>

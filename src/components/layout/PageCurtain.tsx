@@ -83,6 +83,8 @@ export function PageCurtain() {
       const link = e.target instanceof Element ? e.target.closest("a") : null;
       if (!(link instanceof HTMLAnchorElement)) return;
       if ((link.target && link.target !== "_self") || link.hasAttribute("download")) return;
+      // The language switch is a full page load into another root layout.
+      if (link.hasAttribute("hreflang")) return;
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
       if (window.matchMedia(MOTION_REDUCED).matches) return;

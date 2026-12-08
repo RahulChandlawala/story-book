@@ -1,21 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { curtainNavigate } from "@/components/layout/PageCurtain";
+import { usePage, useUi } from "@/i18n/client";
+import { localePath } from "@/i18n/locales";
 import { useReadingProgress } from "@/lib/reading-progress";
 
 /** A small "Read" tick for a chapter the reader has finished. */
 export function ReadMark({ id, className = "" }: { id: string; className?: string }) {
   const { read } = useReadingProgress();
+  const t = useUi();
   if (!read.includes(id)) return null;
   return (
     <span className={`label inline-flex items-center gap-1.5 text-gold ${className}`}>
       <svg viewBox="0 0 12 12" aria-hidden="true" className="h-3 w-3">
         <path d="M2 6.5 5 9l5-6" fill="none" stroke="currentColor" strokeWidth="1.5" />
       </svg>
-      Read
+      {t.progress.read}
     </span>
   );
 }
@@ -23,11 +26,13 @@ export function ReadMark({ id, className = "" }: { id: string; className?: strin
 /** "Continue reading" link to the last chapter the reader opened, if any. */
 export function ContinueReading({ className = "", onNavigate }: { className?: string; onNavigate?: () => void }) {
   const { last } = useReadingProgress();
-  const pathname = usePathname();
-  if (!last || last.href === pathname) return null;
+  const { lang, path } = usePage();
+  const t = useUi();
+  // Only the last chapter read in this edition, and not the one already open.
+  if (!last || (last.lang ?? "en") !== lang || last.href === localePath(lang, path)) return null;
   return (
     <Link href={last.href} onClick={onNavigate} className={`group block ${className}`}>
-      <span className="label text-gold">Continue reading</span>
+      <span className="label text-gold">{t.progress.continue}</span>
       <span className="mt-1 block font-display text-2xl italic transition-transform duration-500 ease-[var(--ease-gallery)] group-hover:translate-x-2">
         {last.title}
       </span>
