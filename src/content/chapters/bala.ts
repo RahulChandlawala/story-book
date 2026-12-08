@@ -1,13 +1,7 @@
-import type { Chapter, Focus, Frame, Painting } from "@/types/content";
+import type { Chapter } from "@/types/content";
 import { paintings } from "../paintings";
 import { firstVerse } from "../verses";
-
-/** Shorthand for a framed view of a painting. */
-const at = (painting: Painting, x: number, y: number, zoom: number): Frame => ({
-  painting,
-  focus: { x, y } satisfies Focus,
-  zoom,
-});
+import { at } from "./frame";
 
 /**
  * Bala Kanda, told in four illustrated chapters.

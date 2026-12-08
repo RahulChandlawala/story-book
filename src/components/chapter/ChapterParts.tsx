@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { characters } from "@/content/characters";
+import { characterSlug, characters } from "@/content/characters";
 import { chapterId, getChapter } from "@/content/chapters";
 import { cropStyle } from "@/lib/crop";
 import type { Chapter, Frame, Kanda, ReadingEntry } from "@/types/content";
@@ -64,10 +64,16 @@ export function ChapterHero({ chapter, kanda, number }: { chapter: Chapter; kand
               <p className="label opacity-60">Who&rsquo;s here</p>
               <ul className="mt-3 flex -space-x-2">
                 {cast.map((c) => (
-                  <li key={c.name} title={c.name} className="relative h-12 w-12 overflow-hidden rounded-full bg-night-soft ring-2 ring-night">
-                    <div style={cropStyle(c, 1)}>
-                      <Image src={c.painting.src} alt={c.name} fill sizes="25vw" className="object-cover" />
-                    </div>
+                  <li key={c.name} className="relative transition-transform duration-300 hover:z-10 hover:-translate-y-1">
+                    <Link
+                      href={`/characters/${characterSlug(c.name)}`}
+                      title={c.name}
+                      className="relative block h-12 w-12 overflow-hidden rounded-full bg-night-soft ring-2 ring-night"
+                    >
+                      <div style={cropStyle(c, 1)}>
+                        <Image src={c.painting.src} alt={c.name} fill sizes="25vw" className="object-cover" />
+                      </div>
+                    </Link>
                   </li>
                 ))}
               </ul>

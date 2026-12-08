@@ -24,6 +24,16 @@ function BowMark({ className }: { className?: string }) {
 
 const SECTION_IDS = site.nav.map((item) => item.href.split("#")[1]);
 
+/** Pages that open on the light bone ground rather than a dark painting. */
+const LIGHT_TOP = /^\/(characters|kandas)\/[^/]+\/?$/;
+
+/** Away from the home page, the nav marks the part of the site the page belongs to. */
+function sectionOf(pathname: string): string | null {
+  if (pathname.startsWith("/characters/")) return "epic";
+  if (pathname.startsWith("/kandas/")) return "kandas";
+  return null;
+}
+
 /**
  * Transparent over the opening painting; once the reader scrolls, it becomes
  * a floating glass bar with a gold progress line. It slips away while
@@ -104,6 +114,9 @@ export function SiteHeader() {
   };
 
   const solid = scrolled || open;
+  // Transparent over a light page: dark text, so the bar stays readable.
+  const overLight = !solid && LIGHT_TOP.test(pathname);
+  const current = pathname === "/" ? active : sectionOf(pathname);
 
   return (
     <>
@@ -114,7 +127,7 @@ export function SiteHeader() {
       >
         <nav
           aria-label="Primary"
-          className={`relative mx-auto flex h-14 max-w-6xl items-center gap-6 rounded-full px-4 text-bone-soft transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 sm:px-6 ${
+          className={`relative mx-auto flex h-14 max-w-6xl items-center gap-6 rounded-full px-4 transition-[color,background-color,border-color,box-shadow,backdrop-filter] duration-500 sm:px-6 ${overLight ? "text-ink" : "text-bone-soft"} ${
             solid
               ? "border border-gold/25 bg-night/85 shadow-[0_10px_40px_-10px_rgb(0_0_0/0.6)] backdrop-blur-xl"
               : "border border-transparent bg-transparent"
@@ -137,7 +150,7 @@ export function SiteHeader() {
 
           <ul className="ml-auto hidden items-center gap-1 md:flex">
             {site.nav.map((item) => {
-              const isActive = active === item.href.split("#")[1];
+              const isActive = current === item.href.split("#")[1];
               return (
                 <li key={item.href}>
                   <Link
@@ -145,7 +158,13 @@ export function SiteHeader() {
                     onClick={(e) => go(e, item.href)}
                     aria-current={isActive ? "location" : undefined}
                     className={`group relative block rounded-full px-4 py-2 label transition-colors duration-300 ${
-                      isActive ? "text-bone" : "text-bone-soft/70 hover:text-bone"
+                      overLight
+                        ? isActive
+                          ? "text-ink"
+                          : "text-ink/60 hover:text-ink"
+                        : isActive
+                          ? "text-bone"
+                          : "text-bone-soft/70 hover:text-bone"
                     }`}
                   >
                     {item.label}
@@ -166,7 +185,9 @@ export function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="ml-auto flex items-center gap-3 rounded-full border border-bone-soft/25 py-2 pr-3 pl-4 transition-colors hover:border-gold hover:text-gold md:ml-2"
+            className={`ml-auto flex items-center gap-3 rounded-full border py-2 pr-3 pl-4 transition-colors hover:border-gold hover:text-gold md:ml-2 ${
+              overLight ? "border-ink/25" : "border-bone-soft/25"
+            }`}
           >
             <span className="label">{open ? "Close" : "Menu"}</span>
             <span aria-hidden="true" className="relative block h-3 w-5">

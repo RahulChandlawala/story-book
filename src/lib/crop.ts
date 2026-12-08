@@ -16,11 +16,15 @@ export function cropStyle({ painting, focus, zoom }: Frame, frameAspect: number)
   const h = ratio > frameAspect ? 1 : frameAspect / ratio;
   const left = (1 - w) / 2;
   const top = (1 - h) / 2;
+  // Keep the camera inside the painting: near an edge, the focus slides
+  // inward just enough that the frame never shows past the canvas.
+  const x = keepInside(focus.x, 0.5 / (w * zoom));
+  const y = keepInside(focus.y, 0.5 / (h * zoom));
   // Scale from the layer's top-left corner, then move the focus to the
   // frame's centre. A fixed origin lets the camera glide between frames by
   // transitioning only scale and translate.
-  const dx = 0.5 - left - focus.x * w * zoom;
-  const dy = 0.5 - top - focus.y * h * zoom;
+  const dx = 0.5 - left - x * w * zoom;
+  const dy = 0.5 - top - y * h * zoom;
   return {
     position: "absolute",
     width: `${w * 100}%`,
@@ -31,4 +35,10 @@ export function cropStyle({ painting, focus, zoom }: Frame, frameAspect: number)
     scale: String(zoom),
     translate: `${(dx / w) * 100}% ${(dy / h) * 100}%`,
   };
+}
+
+/** Clamp a focus coordinate so a view `half` wide on each side stays within 0–1. */
+function keepInside(value: number, half: number): number {
+  if (half >= 0.5) return 0.5;
+  return Math.min(1 - half, Math.max(half, value));
 }

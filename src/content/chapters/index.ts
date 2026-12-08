@@ -1,9 +1,23 @@
 import type { Chapter, KandaSlug, ReadingEntry } from "@/types/content";
 import { kandas } from "../kandas";
+import { aranyaChapters } from "./aranya";
+import { ayodhyaChapters } from "./ayodhya";
 import { balaChapters } from "./bala";
+import { kishkindhaChapters } from "./kishkindha";
+import { sundaraChapters } from "./sundara";
+import { uttaraChapters } from "./uttara";
+import { yuddhaChapters } from "./yuddha";
 
-/** Every written chapter. Kandas without chapters yet simply add none. */
-export const chapters: Chapter[] = [...balaChapters];
+/** Every written chapter, in reading order. */
+export const chapters: Chapter[] = [
+  ...balaChapters,
+  ...ayodhyaChapters,
+  ...aranyaChapters,
+  ...kishkindhaChapters,
+  ...sundaraChapters,
+  ...yuddhaChapters,
+  ...uttaraChapters,
+];
 
 export function getChapter(kanda: string, slug: string): Chapter | undefined {
   return chapters.find((c) => c.kanda === kanda && c.slug === slug);
@@ -31,4 +45,9 @@ export function getChapterNeighbours(kanda: string, slug: string) {
     prev: i > 0 ? readingOrder[i - 1] : undefined,
     next: i >= 0 && i < readingOrder.length - 1 ? readingOrder[i + 1] : undefined,
   };
+}
+
+/** The chapters a character appears in, in reading order. */
+export function appearancesOf(name: string): Chapter[] {
+  return chapters.filter((c) => c.cast.includes(name));
 }

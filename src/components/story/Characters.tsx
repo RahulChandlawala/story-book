@@ -1,49 +1,53 @@
 import Image from "next/image";
-import { characterSides, characters } from "@/content/characters";
+import Link from "next/link";
+import { characterSides, characterSlug, characters } from "@/content/characters";
 import { cropStyle } from "@/lib/crop";
 import type { Character, CharacterSide } from "@/types/content";
 
 /** Each camp has its own accent, so the sides read at a glance. */
-const ACCENT: Record<CharacterSide, { text: string; ring: string }> = {
+export const SIDE_ACCENT: Record<CharacterSide, { text: string; ring: string }> = {
   ayodhya: { text: "text-gold", ring: "ring-gold/60" },
   allies: { text: "text-ash", ring: "ring-ash/60" },
   lanka: { text: "text-kumkum", ring: "ring-kumkum/60" },
 };
 
 /** The arch frame's width / height. */
-const FRAME = 3 / 4;
+export const FRAME = 3 / 4;
 
 function Portrait({ c }: { c: Character }) {
-  const accent = ACCENT[c.side];
+  const accent = SIDE_ACCENT[c.side];
   return (
     <li data-anim="arch" data-reveal className="group w-[calc(50%-0.625rem)] text-center sm:w-40 lg:w-[8.5rem]">
-      <div
-        data-arch-frame
-        className={`relative mx-auto aspect-[3/4] w-full overflow-hidden bg-night-soft ring-1 ring-offset-4 ring-offset-bone ${accent.ring}`}
-        style={{ borderRadius: "999px 999px 0 0" }}
-      >
-        <div data-arch-image className="absolute inset-0">
-          <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-gallery)] group-hover:scale-[1.08]">
-            <div style={cropStyle(c, FRAME)}>
-              <Image
-                src={c.painting.src}
-                alt={`${c.name}, from ${c.painting.title} by ${c.painting.artist}`}
-                fill
-                // Zoomed crops need a far larger source than the card itself.
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
+      <Link href={`/characters/${characterSlug(c.name)}`} className="block outline-offset-8">
+        <div
+          data-arch-frame
+          className={`relative mx-auto aspect-[3/4] w-full overflow-hidden bg-night-soft ring-1 ring-offset-4 ring-offset-bone ${accent.ring}`}
+          style={{ borderRadius: "999px 999px 0 0" }}
+        >
+          <div data-arch-image className="absolute inset-0">
+            <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-gallery)] group-hover:scale-[1.08]">
+              <div style={cropStyle(c, FRAME)}>
+                {/* The name below labels the link; the crop itself is decorative. */}
+                <Image
+                  src={c.painting.src}
+                  alt=""
+                  fill
+                  // Zoomed crops need a far larger source than the card itself.
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div data-arch-text>
-        <p className="mt-4 font-display text-xl sm:text-2xl">{c.name}</p>
-        <p lang="sa" className={`font-sanskrit ${accent.text}`}>
-          {c.devanagari}
-        </p>
-        <p className="label mt-1 opacity-60">{c.role}</p>
-      </div>
+        <div data-arch-text>
+          <p className="mt-4 font-display text-xl transition-opacity group-hover:opacity-70 sm:text-2xl">{c.name}</p>
+          <p lang="sa" className={`font-sanskrit ${accent.text}`}>
+            {c.devanagari}
+          </p>
+          <p className="label mt-1 opacity-60">{c.role}</p>
+        </div>
+      </Link>
     </li>
   );
 }
@@ -71,7 +75,7 @@ export function Characters() {
                 <h3 id={`side-${side.id}`} className="shrink-0 font-display text-3xl italic sm:text-4xl">
                   {side.title}
                 </h3>
-                <span lang="sa" className={`shrink-0 font-sanskrit text-xl ${ACCENT[side.id].text}`}>
+                <span lang="sa" className={`shrink-0 font-sanskrit text-xl ${SIDE_ACCENT[side.id].text}`}>
                   {side.devanagari}
                 </span>
                 <div aria-hidden="true" data-anim="rule" className="h-px flex-1 bg-ink/30" />

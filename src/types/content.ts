@@ -46,6 +46,8 @@ export interface Character {
   devanagari: string;
   /** One or two words. */
   role: string;
+  /** One or two sentences on who they are in the story. */
+  about: string;
   painting: Painting;
   /** The face within the painting. */
   focus: Focus;

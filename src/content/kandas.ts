@@ -388,7 +388,7 @@ export const kandas: Kanda[] = [
     ],
     chapters: [
       { slug: "the-reign-of-rama", title: "The Reign of Rama" },
-      { slug: "the-tales-of-agastya", title: "The Tales of Agastya" },
+      { slug: "sitas-exile", title: "Sita's Exile" },
       { slug: "lava-and-kusha", title: "Lava and Kusha" },
       { slug: "the-final-departure", title: "The Final Departure" },
     ],
