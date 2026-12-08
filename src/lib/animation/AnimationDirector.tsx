@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import type { Shot } from "@/types/content";
 import { MOTION_OK, MOTION_REDUCED, shown } from "./motion";
 
@@ -16,6 +16,9 @@ import { MOTION_OK, MOTION_REDUCED, shown } from "./motion";
  *   data-speed="0.2"       vertical parallax relative to scroll
  *   data-scene             a pinned painting the camera travels across (see `sceneCamera`)
  *   data-journey           the route map that draws itself (see `journeyMap`)
+ *   data-split="words"     a title whose words (or "chars") rise out of a mask
+ *   data-cover             a chapter's opening cover (see `chapterCover`)
+ *   data-anim="arch"       a portrait whose arch opens upward (see `archReveal`)
  *
  * Render it as the last child of a page, so it hydrates with the content it
  * animates. Everything is reverted on unmount, so no tween or ScrollTrigger
@@ -34,6 +37,9 @@ export function AnimationDirector() {
         heroIntro();
         gsap.utils.toArray<HTMLElement>("[data-scene]").forEach(sceneCamera);
         gsap.utils.toArray<HTMLElement>("[data-journey]").forEach(journeyMap);
+        gsap.utils.toArray<HTMLElement>("[data-cover]").forEach(chapterCover);
+        gsap.utils.toArray<HTMLElement>("[data-split]").forEach(splitReveal);
+        ScrollTrigger.batch("[data-anim=arch]", { start: "top 90%", once: true, onEnter: archReveal });
 
         ScrollTrigger.batch("[data-anim=rise]", {
           start: "top 88%",
@@ -151,6 +157,8 @@ function sceneCamera(scene: HTMLElement) {
   const dots = gsap.utils.toArray<HTMLElement>("[data-scene-dot]", scene);
   const title = scene.querySelector("[data-scene-title]");
   const veil = scene.querySelector("[data-scene-veil]");
+  const shade = scene.querySelector("[data-scene-shade]");
+  const captionLayer = scene.querySelector("[data-scene-captions]");
 
   const offset = (shot: Shot, axis: "x" | "y") => {
     const size = axis === "x" ? camera.offsetWidth : camera.offsetHeight;
@@ -181,20 +189,118 @@ function sceneCamera(scene: HTMLElement) {
       tl.to(dots[i] ?? {}, { backgroundColor: "rgba(230,225,216,0.3)", scaleY: 1, duration: 0.3 }, "<");
     }
   });
+
+  // Exit: the stage lags, shrinks and darkens as the next panel slides over it.
+  const exit = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: { trigger: scene, start: "bottom bottom", end: "bottom top", scrub: 0.6 },
+  });
+  exit
+    .to([stage, captionLayer].filter((el) => el !== null), { yPercent: 45, scale: 0.9, transformOrigin: "50% 0%" }, 0)
+    .fromTo(shade, { autoAlpha: 0 }, { autoAlpha: 0.75 }, 0);
 }
 
-/** Draws the route step by step as the reader scrolls through the map. */
+/**
+ * Titles rise word by word (or letter by letter) out of a mask. Word and
+ * letter boxes reflow on their own, so no re-split is needed when fonts
+ * arrive. Masks are padded in globals.css so descenders survive.
+ */
+function splitReveal(el: HTMLElement) {
+  const chars = el.dataset.split === "chars";
+  const split = SplitText.create(el, {
+    type: chars ? "words,chars" : "words",
+    mask: chars ? "chars" : "words",
+    wordsClass: "split-w",
+    charsClass: "split-c",
+    aria: "none",
+  });
+  const pieces = chars ? split.chars : split.words;
+  // Hide below the mask now; rise once the title scrolls into view.
+  gsap.set(pieces, { yPercent: 115 });
+  gsap.set(el, { autoAlpha: 1 });
+  ScrollTrigger.create({
+    trigger: el,
+    start: "top 90%",
+    once: true,
+    onEnter: () =>
+      gsap.to(pieces, {
+        yPercent: 0,
+        duration: chars ? 1.3 : 1.2,
+        ease: "expo.out",
+        stagger: chars ? 0.04 : 0.07,
+        delay: Number(el.dataset.splitDelay ?? 0),
+      }),
+  });
+}
+
+/**
+ * A chapter's cover: the painting settles in a slow push, then as the reader
+ * scrolls into the story it sinks and darkens while the title lifts away.
+ */
+function chapterCover(cover: HTMLElement) {
+  const image = cover.querySelector("[data-cover-image]");
+  const content = cover.querySelector("[data-cover-content]");
+  const shade = cover.querySelector("[data-cover-shade]");
+  gsap.fromTo(image, { scale: 1.18 }, { scale: 1, duration: 3.2, ease: "expo.out" });
+
+  const scrub = { trigger: cover, start: "top top", end: "bottom top", scrub: 0.5 };
+  gsap.to(image, { yPercent: 22, ease: "none", scrollTrigger: scrub });
+  gsap.to(content, { y: -120, autoAlpha: 0, ease: "power1.in", scrollTrigger: scrub });
+  gsap.fromTo(shade, { autoAlpha: 0 }, { autoAlpha: 1, ease: "none", scrollTrigger: scrub });
+}
+
+/** Character arches open from the ground up, the portrait settling inside. */
+function archReveal(cards: Element[]) {
+  const pick = (selector: string) => cards.map((card) => card.querySelector(selector)).filter((el) => el !== null);
+  gsap
+    .timeline()
+    .set(cards, { autoAlpha: 1 })
+    .fromTo(
+      pick("[data-arch-frame]"),
+      { clipPath: "inset(100% 0% 0% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut", stagger: 0.09 },
+      0,
+    )
+    .fromTo(pick("[data-arch-image]"), { scale: 1.35 }, { scale: 1, duration: 2.2, ease: "expo.out", stagger: 0.09 }, 0.2)
+    .fromTo(pick("[data-arch-text]"), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.09 }, 0.7);
+}
+
+/**
+ * Draws the route step by step as the reader scrolls through the map. A
+ * marker travels the head of each line: Rama on his road, and a second one
+ * for Sita, carried to Lanka, who stays there until the flight home.
+ */
 function journeyMap(section: HTMLElement) {
   const tl = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 1 },
   });
+  const travellers = gsap.utils.toArray<SVGGElement>("[data-journey-traveller]", section);
+  const traveller = (who: string) => travellers.find((t) => t.dataset.journeyTraveller === who);
+  gsap.set(travellers, { autoAlpha: 0 });
+  let lastEnd: DOMPoint | undefined;
 
   gsap.utils.toArray<SVGGElement>("[data-journey-step]", section).forEach((step) => {
     gsap.utils.toArray<SVGPathElement>("[data-journey-path]", step).forEach((path) => {
       const length = path.getTotalLength();
+      const duration = Math.max(0.4, length / 400);
+      const who = path.dataset.traveller ?? "rama";
+      const marker = traveller(who);
       gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-      tl.to(path, { strokeDashoffset: 0, duration: Math.max(0.4, length / 400) });
+
+      if (marker) {
+        // Rama does not teleport: fade out and back in when a new line starts elsewhere.
+        const from = path.getPointAtLength(0);
+        const jumps = who === "rama" && lastEnd && Math.hypot(lastEnd.x - from.x, lastEnd.y - from.y) > 1;
+        if (jumps) tl.to(marker, { autoAlpha: 0, duration: 0.1 });
+        if (path.dataset.journeyHome !== undefined) tl.to(traveller("sita") ?? {}, { autoAlpha: 0, duration: 0.2 });
+        tl.to(marker, { autoAlpha: 1, duration: 0.1 });
+        tl.to(marker, { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, duration }, "<");
+        tl.to(path, { strokeDashoffset: 0, duration }, "<");
+        if (who === "rama") lastEnd = path.getPointAtLength(length);
+      } else {
+        tl.to(path, { strokeDashoffset: 0, duration });
+      }
     });
     const stops = gsap.utils.toArray<SVGGElement>("[data-journey-stop]", step);
     gsap.set(stops, { autoAlpha: 0, scale: 0.6 });

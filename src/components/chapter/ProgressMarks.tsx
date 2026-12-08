@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { curtainNavigate } from "@/components/layout/PageCurtain";
 import { useReadingProgress } from "@/lib/reading-progress";
 
 /** A small "Read" tick for a chapter the reader has finished. */
@@ -43,8 +44,8 @@ export function ChapterKeys({ prev, next }: { prev?: string; next?: string }) {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable=true]")) return;
-      if (e.key === "ArrowLeft" && prev) router.push(prev);
-      if (e.key === "ArrowRight" && next) router.push(next);
+      const href = e.key === "ArrowLeft" ? prev : e.key === "ArrowRight" ? next : undefined;
+      if (href) curtainNavigate(href, router.push);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

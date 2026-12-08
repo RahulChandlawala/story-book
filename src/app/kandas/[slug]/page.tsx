@@ -53,7 +53,9 @@ async function KandaContent({ params }: { params: Params }) {
             Kanda {kanda.order} of {kandas.length}
           </p>
           <h1 className="mt-6 font-display text-[clamp(3.5rem,11vw,9rem)] leading-[0.85]">
-            {kanda.name.replace(" Kanda", "")}
+            <span data-split="chars" data-reveal className="inline-block">
+              {kanda.name.replace(" Kanda", "")}
+            </span>
             <span className="label ml-3 align-top opacity-70">Kanda</span>
           </h1>
           <p className="mt-4 font-display text-xl italic opacity-70">{kanda.meaning}</p>
@@ -70,7 +72,7 @@ async function KandaContent({ params }: { params: Params }) {
 
         <section aria-labelledby="chapters-title" className="mx-auto mt-24 max-w-5xl">
           <div className="flex items-end justify-between gap-6 border-b border-current/20 pb-4">
-            <h2 id="chapters-title" className="font-display text-4xl italic">
+            <h2 id="chapters-title" data-split="words" data-reveal className="font-display text-4xl italic">
               Chapters
             </h2>
             <ContinueReading className="text-right" />

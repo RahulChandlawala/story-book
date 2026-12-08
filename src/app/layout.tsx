@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Montserrat, Pinyon_Script, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { PageCurtain } from "@/components/layout/PageCurtain";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScroll } from "@/lib/smooth-scroll";
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <PageCurtain />
       </body>
     </html>
   );

@@ -24,21 +24,24 @@ export function ChapterHero({ chapter, kanda, number }: { chapter: Chapter; kand
     .filter((c) => c !== undefined);
 
   return (
-    <header className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-night">
-      <Image
-        src={chapter.cover.painting.src}
-        alt={chapter.cover.painting.alt}
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover"
-        style={coverStyle(chapter.cover)}
-      />
+    <header data-cover className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-night">
+      <div data-cover-image className="absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src={chapter.cover.painting.src}
+          alt={chapter.cover.painting.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+          style={coverStyle(chapter.cover)}
+        />
+      </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-night/20" />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-night/75 to-transparent" />
+      <div data-cover-shade aria-hidden="true" className="invisible absolute inset-0 -z-10 bg-night" />
 
-      <div className="mx-auto w-full max-w-6xl px-5 pt-[calc(var(--header-h)+3rem)] pb-14 sm:px-6 sm:pb-20">
-        <nav aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-2 opacity-80">
+      <div data-cover-content className="mx-auto w-full max-w-6xl px-5 pt-[calc(var(--header-h)+3rem)] pb-14 sm:px-6 sm:pb-20">
+        <nav data-anim="rise" data-reveal aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-2 opacity-80">
           <Link href={`/kandas/${kanda.slug}`} className="hover:text-gold">
             {kanda.name}
           </Link>
@@ -48,10 +51,14 @@ export function ChapterHero({ chapter, kanda, number }: { chapter: Chapter; kand
           </span>
         </nav>
 
-        <h1 className="mt-6 font-display text-[clamp(3rem,10vw,8.5rem)] leading-[0.88]">{chapter.title}</h1>
-        <p className="mt-5 max-w-xl font-display text-xl italic opacity-80 sm:text-2xl">{chapter.summary}</p>
+        <h1 data-split="words" data-split-delay="0.2" data-reveal className="mt-6 font-display text-[clamp(3rem,10vw,8.5rem)] leading-[0.88]">
+          {chapter.title}
+        </h1>
+        <p data-anim="rise" data-reveal className="mt-5 max-w-xl font-display text-xl italic opacity-80 sm:text-2xl">
+          {chapter.summary}
+        </p>
 
-        <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
+        <div data-anim="rise" data-reveal className="mt-10 flex flex-wrap items-end justify-between gap-8">
           {cast.length > 0 && (
             <div>
               <p className="label opacity-60">Who&rsquo;s here</p>

@@ -23,6 +23,17 @@ function line(from: JourneyStop, to: JourneyStop, bend = 0): string {
   return `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`;
 }
 
+/** A glowing marker at the head of a route line. */
+function Traveller({ who, tone }: { who: "rama" | "sita"; tone: string }) {
+  return (
+    <g data-journey-traveller={who} style={{ visibility: "hidden" }}>
+      <circle r="22" fill={tone} opacity="0.18" />
+      <circle r="11" fill={tone} opacity="0.35" />
+      <circle r="6" fill="#e6e1d8" />
+    </g>
+  );
+}
+
 function Stop({ stop, tone = "#e6e1d8" }: { stop: JourneyStop; tone?: string }) {
   const [x, y] = at(stop);
   const right = stop.labelSide === "right";
@@ -67,7 +78,7 @@ export function JourneyMap() {
           <div className="pt-6 md:pt-0">
             <h2 id="journey-title" className="font-display leading-none">
               <span className="block text-2xl italic">the</span>
-              <span className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">Journey</span>
+              <span data-split="chars" data-reveal className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">Journey</span>
             </h2>
             <p className="label mt-4 opacity-70">Ayodhya to Lanka, and home again</p>
             <ul className="mt-8 hidden space-y-2 md:block" aria-label="Legend">
@@ -124,13 +135,13 @@ export function JourneyMap() {
                   />
                   <Stop stop={stop} />
                   {stop.id === "panchavati" && lanka ? (
-                    <path data-journey-path d={line(stop, lanka, -160)} stroke="#c2412b" strokeWidth="2.5" />
+                    <path data-journey-path data-traveller="sita" d={line(stop, lanka, -160)} stroke="#c2412b" strokeWidth="2.5" />
                   ) : null}
                 </Step>
               ))}
               {lanka ? (
                 <Step>
-                  <path data-journey-path d={line(lanka, journeyStart, -260)} stroke="#a88449" strokeWidth="3" />
+                  <path data-journey-path data-journey-home d={line(lanka, journeyStart, -260)} stroke="#a88449" strokeWidth="3" />
                   <g data-journey-stop>
                     <text x="628" y="530" textAnchor="start" className="fill-gold font-display italic" fontSize="32">
                       Home
@@ -141,6 +152,12 @@ export function JourneyMap() {
                   </g>
                 </Step>
               ) : null}
+            </g>
+
+            {/* Travellers, moved along the routes by AnimationDirector. */}
+            <g aria-hidden="true" className="motion-reduce:hidden">
+              <Traveller who="sita" tone="#c2412b" />
+              <Traveller who="rama" tone="#a88449" />
             </g>
           </svg>
         </div>

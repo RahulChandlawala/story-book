@@ -97,3 +97,11 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* SplitText masks clip each word; pad the clip so italics and descenders
+   are not cut, and cancel the padding so the layout does not move. */
+.split-w-mask,
+.split-c-mask {
+  padding: 0.08em 0.06em 0.16em;
+  margin: -0.08em -0.06em -0.16em;
+}

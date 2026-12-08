@@ -14,7 +14,7 @@ export function KandaDetails({ kanda, roman }: { kanda: Kanda; roman: string }) 
   const first = written[0];
 
   return (
-    <section aria-label={`${kanda.name}, in brief`} className="ground-bone py-20 sm:py-24">
+    <section aria-label={`${kanda.name}, in brief`} className="ground-bone relative z-10 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <p data-anim="rise" data-reveal className="label opacity-60">
           Kanda {roman} · in four moments

@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Beat, Chapter, Frame, Painting } from "@/types/content";
+import { MOTION_OK } from "@/lib/animation/motion";
 import { cropStyle } from "@/lib/crop";
+import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { markRead, setLastRead } from "@/lib/reading-progress";
 import { getLenis } from "@/lib/smooth-scroll";
 
@@ -30,22 +32,26 @@ function frameFor(painting: Painting, beats: Beat[], active: number): Frame {
 function BeatText({ beat }: { beat: Beat }) {
   switch (beat.kind) {
     case "scene":
-      return <p className="font-display text-[clamp(1.6rem,3.2vw,2.6rem)] leading-[1.2]">{beat.text}</p>;
+      return (
+        <p data-beat-split className="font-display text-[clamp(1.6rem,3.2vw,2.6rem)] leading-[1.2]">
+          {beat.text}
+        </p>
+      );
     case "verse":
       return (
         <figure>
-          <p className="label text-gold">The first shloka</p>
-          <blockquote lang="sa" className="mt-4 font-sanskrit text-[clamp(1.4rem,2.6vw,2rem)] leading-relaxed whitespace-pre-line text-gold">
+          <p data-beat-part className="label text-gold">The first shloka</p>
+          <blockquote data-beat-part lang="sa" className="mt-4 font-sanskrit text-[clamp(1.4rem,2.6vw,2rem)] leading-relaxed whitespace-pre-line text-gold">
             {beat.verse.devanagari}
           </blockquote>
-          <p className="mt-4 text-sm whitespace-pre-line italic opacity-70">{beat.verse.transliteration}</p>
-          <p className="mt-4 font-display text-xl leading-snug">“{beat.verse.translation}”</p>
-          <figcaption className="label mt-4 opacity-60">{beat.verse.citation} · translation ours</figcaption>
+          <p data-beat-part className="mt-4 text-sm whitespace-pre-line italic opacity-70">{beat.verse.transliteration}</p>
+          <p data-beat-part className="mt-4 font-display text-xl leading-snug">“{beat.verse.translation}”</p>
+          <figcaption data-beat-part className="label mt-4 opacity-60">{beat.verse.citation} · translation ours</figcaption>
         </figure>
       );
     case "note":
       return (
-        <aside className="border-l-2 border-kumkum pl-5">
+        <aside data-beat-part className="border-l-2 border-kumkum pl-5">
           <p className="label text-kumkum">How retellings differ · {beat.note.source}</p>
           <p className="mt-3 text-base leading-relaxed sm:text-lg">{beat.note.note}</p>
         </aside>
@@ -71,6 +77,8 @@ export function ChapterStory({
   const { beats } = chapter;
   const id = `${chapter.kanda}/${chapter.slug}`;
   const [active, setActive] = useState(0);
+  // Counts arrivals at a beat, so returning to the same beat replays its entrance.
+  const [arrivals, setArrivals] = useState(0);
   const [aspect, setAspect] = useState(0.75);
   const stageRef = useRef<HTMLDivElement>(null);
   const beatRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -94,7 +102,9 @@ export function ChapterStory({
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
+          if (!entry.isIntersecting) continue;
+          setActive(Number((entry.target as HTMLElement).dataset.index));
+          setArrivals((n) => n + 1);
         }
       },
       { rootMargin: "-50% 0px -50% 0px" },
@@ -108,6 +118,37 @@ export function ChapterStory({
     setLastRead({ id, href, title: chapter.title, kandaName });
     if (active === beats.length - 1) markRead(id);
   }, [active, beats.length, chapter.title, href, id, kandaName]);
+
+  // The arriving beat's words rise out of a mask; verses and notes fade up line by line.
+  useGSAP(
+    () => {
+      const beat = beatRefs.current[active];
+      if (!beat || arrivals === 0) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const text = beat.querySelector<HTMLElement>("[data-beat-split]");
+        if (text) {
+          SplitText.create(text, {
+            type: "words",
+            mask: "words",
+            wordsClass: "split-w",
+            aria: "none",
+            onSplit: (self) =>
+              gsap.from(self.words, { yPercent: 115, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.1 }),
+          });
+        }
+        gsap.from(beat.querySelectorAll("[data-beat-part], [data-beat-label]"), {
+          y: 24,
+          autoAlpha: 0,
+          duration: 1,
+          ease: "expo.out",
+          stagger: 0.1,
+        });
+      });
+      return () => mm.revert();
+    },
+    { dependencies: [active, arrivals], revertOnUpdate: true },
+  );
 
   const goTo = (i: number) => {
     const el = beatRefs.current[i];
@@ -194,7 +235,7 @@ export function ChapterStory({
                 i === active ? "opacity-100" : "in-[.js]:opacity-25"
               }`}
             >
-              <p className="label mb-4 text-gold">
+              <p data-beat-label className="label mb-4 text-gold">
                 {pad(i + 1)} / {pad(beats.length)}
               </p>
               <BeatText beat={beat} />

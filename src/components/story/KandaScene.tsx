@@ -63,6 +63,9 @@ export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
           ))}
         </ol>
 
+        {/* Darkens as the scene leaves, under the panel that follows */}
+        <div data-scene-shade aria-hidden="true" className="pointer-events-none invisible absolute inset-0 z-10 bg-night" />
+
         {/* Plate caption */}
         <p className="label absolute right-5 bottom-5 max-w-[60vw] text-right opacity-60 sm:right-8">
           <span className="font-display text-xs normal-case italic tracking-normal">{painting.title}</span>
@@ -73,7 +76,7 @@ export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
       </div>
 
       {/* Captions: overlaid one at a time, or listed when motion is reduced */}
-      <ol className="motion-safe:pointer-events-none motion-safe:sticky motion-safe:top-0 motion-safe:-mt-[100svh] motion-safe:h-svh motion-reduce:space-y-4 motion-reduce:px-6 motion-reduce:py-10">
+      <ol data-scene-captions className="motion-safe:pointer-events-none motion-safe:sticky motion-safe:top-0 motion-safe:-mt-[100svh] motion-safe:h-svh motion-reduce:space-y-4 motion-reduce:px-6 motion-reduce:py-10">
         {shots.map((shot, i) => (
           <li
             key={i}

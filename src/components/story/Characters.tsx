@@ -16,29 +16,34 @@ const FRAME = 3 / 4;
 function Portrait({ c }: { c: Character }) {
   const accent = ACCENT[c.side];
   return (
-    <li data-anim="rise" data-reveal className="group w-[calc(50%-0.625rem)] text-center sm:w-40 lg:w-[8.5rem]">
+    <li data-anim="arch" data-reveal className="group w-[calc(50%-0.625rem)] text-center sm:w-40 lg:w-[8.5rem]">
       <div
+        data-arch-frame
         className={`relative mx-auto aspect-[3/4] w-full overflow-hidden bg-night-soft ring-1 ring-offset-4 ring-offset-bone ${accent.ring}`}
         style={{ borderRadius: "999px 999px 0 0" }}
       >
-        <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-gallery)] group-hover:scale-[1.08]">
-          <div style={cropStyle(c, FRAME)}>
-            <Image
-              src={c.painting.src}
-              alt={`${c.name}, from ${c.painting.title} by ${c.painting.artist}`}
-              fill
-              // Zoomed crops need a far larger source than the card itself.
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
+        <div data-arch-image className="absolute inset-0">
+          <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[var(--ease-gallery)] group-hover:scale-[1.08]">
+            <div style={cropStyle(c, FRAME)}>
+              <Image
+                src={c.painting.src}
+                alt={`${c.name}, from ${c.painting.title} by ${c.painting.artist}`}
+                fill
+                // Zoomed crops need a far larger source than the card itself.
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>
-      <p className="mt-4 font-display text-xl sm:text-2xl">{c.name}</p>
-      <p lang="sa" className={`font-sanskrit ${accent.text}`}>
-        {c.devanagari}
-      </p>
-      <p className="label mt-1 opacity-60">{c.role}</p>
+      <div data-arch-text>
+        <p className="mt-4 font-display text-xl sm:text-2xl">{c.name}</p>
+        <p lang="sa" className={`font-sanskrit ${accent.text}`}>
+          {c.devanagari}
+        </p>
+        <p className="label mt-1 opacity-60">{c.role}</p>
+      </div>
     </li>
   );
 }
@@ -53,7 +58,7 @@ export function Characters() {
       <div className="mx-auto max-w-6xl px-6">
         <h2 id="characters-title" className="text-center font-display leading-none">
           <span className="block text-2xl italic">the</span>
-          <span data-anim="drift" data-drift="3" className="block text-[clamp(3rem,10vw,8rem)] uppercase">
+          <span data-anim="drift" data-drift="3" data-split="chars" data-reveal className="block text-[clamp(3rem,10vw,8rem)] uppercase">
             Characters
           </span>
         </h2>
