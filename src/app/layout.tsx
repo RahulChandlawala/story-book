@@ -3,6 +3,7 @@ import { Bodoni_Moda, Montserrat, Pinyon_Script, Tiro_Devanagari_Sanskrit } from
 import { PageCurtain } from "@/components/layout/PageCurtain";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { Atmosphere } from "@/components/three/Atmosphere";
 import { SmoothScroll } from "@/lib/smooth-scroll";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <Atmosphere />
         <PageCurtain />
       </body>
     </html>

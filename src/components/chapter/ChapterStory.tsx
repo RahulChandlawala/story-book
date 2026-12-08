@@ -159,7 +159,7 @@ export function ChapterStory({
   };
 
   return (
-    <section aria-label={`${chapter.title}, in ${beats.length} moments`} className="relative bg-night md:grid md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+    <section aria-label={`${chapter.title}, in ${beats.length} moments`} data-mood={chapter.kanda} className="relative bg-night md:grid md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
       <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden bg-night md:self-start">
         {/* The paintings are decorative: every beat's text stands on its own. */}
         <div aria-hidden="true" className="absolute inset-0">

@@ -24,7 +24,7 @@ export function ChapterHero({ chapter, kanda, number }: { chapter: Chapter; kand
     .filter((c) => c !== undefined);
 
   return (
-    <header data-cover className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-night">
+    <header data-cover data-mood={chapter.kanda} className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-night">
       <div data-cover-image className="absolute inset-0 -z-10 overflow-hidden">
         <Image
           src={chapter.cover.painting.src}

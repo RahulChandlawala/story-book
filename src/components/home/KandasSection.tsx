@@ -8,7 +8,7 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"] as const;
 export function KandasSection() {
   return (
     <div id="kandas" className="scroll-mt-[var(--header-h)]">
-      <section aria-labelledby="kandas-title" className="bg-night py-28 sm:py-36">
+      <section aria-labelledby="kandas-title" data-mood="night" className="bg-night py-28 sm:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <h2 id="kandas-title" className="text-center font-display leading-none">
             <span className="block font-display text-2xl italic">the</span>

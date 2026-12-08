@@ -25,6 +25,7 @@ export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
       id={`kanda-${kanda.slug}`}
       aria-label={`${kanda.name}: ${kanda.meaning}`}
       data-scene
+      data-mood={kanda.slug}
       data-shots={JSON.stringify(shots)}
       style={stageVars}
       className="relative bg-night text-bone-soft motion-safe:h-[var(--scene-h)]"

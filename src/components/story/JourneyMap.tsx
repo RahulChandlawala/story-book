@@ -71,6 +71,7 @@ export function JourneyMap() {
       id="journey"
       aria-labelledby="journey-title"
       data-journey
+      data-mood="night"
       className="relative bg-night text-bone-soft motion-safe:h-[520svh]"
     >
       <div className="overflow-hidden motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">

@@ -15,6 +15,7 @@ export function Hero() {
   return (
     <section
       data-hero="section"
+      data-mood="dawn"
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-night pt-[var(--header-h)]"
     >
