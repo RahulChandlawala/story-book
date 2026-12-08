@@ -1,0 +1,150 @@
+import type { ReactNode } from "react";
+import { exileRoute, journeyStart, lankaOutline, mainlandOutline, mithila } from "@/content/journey";
+import type { JourneyStop } from "@/types/content";
+
+/* Equirectangular projection: 50 units per degree, framed on 72–88°E, 6–28°N. */
+const W = 800;
+const H = 1100;
+const project = (lat: number, lon: number): [number, number] => [(lon - 72) * 50, (28 - lat) * 50];
+const at = (s: JourneyStop) => project(s.lat, s.lon);
+const outline = (points: [number, number][]) =>
+  points.map(([lat, lon], i) => `${i ? "L" : "M"}${project(lat, lon).join(" ")}`).join(" ") + " Z";
+
+function line(from: JourneyStop, to: JourneyStop, bend = 0): string {
+  const [x1, y1] = at(from);
+  const [x2, y2] = at(to);
+  if (!bend) return `M${x1} ${y1} L${x2} ${y2}`;
+  // Bend the segment sideways by `bend` units at its midpoint.
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const cx = mx + ((y2 - y1) / len) * bend;
+  const cy = my - ((x2 - x1) / len) * bend;
+  return `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`;
+}
+
+function Stop({ stop, tone = "#e6e1d8" }: { stop: JourneyStop; tone?: string }) {
+  const [x, y] = at(stop);
+  const right = stop.labelSide === "right";
+  const tx = right ? x + 24 : x - 24;
+  const anchor = right ? "start" : "end";
+  return (
+    <g data-journey-stop style={{ transformOrigin: `${x}px ${y}px` }}>
+      <circle cx={x} cy={y} r="16" fill="none" stroke={tone} strokeOpacity="0.4" />
+      <circle cx={x} cy={y} r="6" fill={tone} />
+      <text x={tx} y={y - 4} textAnchor={anchor} className="fill-bone-soft font-display italic" fontSize="34">
+        {stop.place}
+      </text>
+      <text x={tx} y={y + 24} textAnchor={anchor} className="fill-bone-soft/70 font-sans uppercase" fontSize="15" letterSpacing="3">
+        {stop.event}
+      </text>
+    </g>
+  );
+}
+
+function Step({ children }: { children: ReactNode }) {
+  return <g data-journey-step>{children}</g>;
+}
+
+/**
+ * Rama's route across the subcontinent, drawn as the reader scrolls:
+ * Mithila first, then the long road of exile south to Lanka, Sita's
+ * abduction in red, and the flight home in gold.
+ */
+export function JourneyMap() {
+  const stops = [journeyStart, ...exileRoute];
+  const lanka = exileRoute.find((s) => s.id === "lanka");
+
+  return (
+    <section
+      id="journey"
+      aria-labelledby="journey-title"
+      data-journey
+      className="relative bg-night text-bone-soft motion-safe:h-[520svh]"
+    >
+      <div className="overflow-hidden motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">
+        <div className="mx-auto grid h-full max-w-6xl items-center gap-6 px-6 pt-[var(--header-h)] md:grid-cols-[1fr_1.2fr]">
+          <div className="pt-6 md:pt-0">
+            <h2 id="journey-title" className="font-display leading-none">
+              <span className="block text-2xl italic">the</span>
+              <span className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">Journey</span>
+            </h2>
+            <p className="label mt-4 opacity-70">Ayodhya to Lanka, and home again</p>
+            <ul className="mt-8 hidden space-y-2 md:block" aria-label="Legend">
+              <li className="label flex items-center gap-3 opacity-80">
+                <span className="h-px w-8 bg-bone-soft" /> Rama&apos;s road
+              </li>
+              <li className="label flex items-center gap-3 opacity-80">
+                <span className="h-px w-8 bg-kumkum" /> Sita carried away
+              </li>
+              <li className="label flex items-center gap-3 opacity-80">
+                <span className="h-px w-8 bg-gold" /> The flight home
+              </li>
+            </ul>
+            <p className="mt-10 hidden max-w-xs text-xs opacity-50 md:block">
+              Places as traditionally identified; the map is schematic, and Lanka&apos;s location is debated.
+            </p>
+          </div>
+
+          <svg
+            viewBox={`0 0 ${W} ${H}`}
+            className="mx-auto h-[min(78svh,100%)] w-auto max-w-full"
+            role="img"
+            aria-label={`Map of Rama's journey: ${stops.map((s) => `${s.place}, ${s.event}`).join("; ")}; then the flight home to Ayodhya.`}
+          >
+            {/* Land */}
+            <g fill="#1c1916" stroke="#e6e1d8" strokeOpacity="0.25" strokeWidth="1.5">
+              <path d={outline(mainlandOutline)} />
+              <path d={outline(lankaOutline)} />
+            </g>
+            <g stroke="#e6e1d8" strokeOpacity="0.06">
+              {[10, 15, 20, 25].map((lat) => (
+                <path key={lat} d={`M0 ${(28 - lat) * 50} H${W}`} />
+              ))}
+              {[75, 80, 85].map((lon) => (
+                <path key={lon} d={`M${(lon - 72) * 50} 0 V${H}`} />
+              ))}
+            </g>
+
+            <g fill="none" strokeLinecap="round">
+              <Step>
+                <Stop stop={journeyStart} />
+              </Step>
+              <Step>
+                <path data-journey-path d={line(journeyStart, mithila, 40)} stroke="#e6e1d8" strokeWidth="2.5" strokeOpacity="0.6" />
+                <Stop stop={mithila} />
+              </Step>
+              {exileRoute.map((stop, i) => (
+                <Step key={stop.id}>
+                  <path
+                    data-journey-path
+                    d={line(i === 0 ? journeyStart : exileRoute[i - 1], stop, stop.id === "lanka" ? 20 : 0)}
+                    stroke="#e6e1d8"
+                    strokeWidth="3"
+                  />
+                  <Stop stop={stop} />
+                  {stop.id === "panchavati" && lanka ? (
+                    <path data-journey-path d={line(stop, lanka, -160)} stroke="#c2412b" strokeWidth="2.5" />
+                  ) : null}
+                </Step>
+              ))}
+              {lanka ? (
+                <Step>
+                  <path data-journey-path d={line(lanka, journeyStart, -260)} stroke="#a88449" strokeWidth="3" />
+                  <g data-journey-stop>
+                    <text x="628" y="530" textAnchor="start" className="fill-gold font-display italic" fontSize="32">
+                      Home
+                    </text>
+                    <text x="628" y="558" textAnchor="start" className="fill-gold/80 font-sans uppercase" fontSize="15" letterSpacing="3">
+                      after fourteen years
+                    </text>
+                  </g>
+                </Step>
+              ) : null}
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
