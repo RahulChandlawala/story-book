@@ -20,7 +20,7 @@ export const aranyaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.panchavati, 0.5, 0.5, 1),
-        text: "For ten years the three wander the Dandaka forest, from one sage's hermitage to the next.",
+        text: "For ten years the three wander the Dandaka forest, from one sage’s hermitage to the next.",
       },
       {
         kind: "scene",
@@ -130,7 +130,7 @@ export const aranyaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.eventsAtPanchavati, 0.6, 0.18, 2.2),
-        text: "Rama's arrow strikes it. Dying, Maricha cries out in Rama's voice for Sita and Lakshmana.",
+        text: "Rama’s arrow strikes it. Dying, Maricha cries out in Rama’s voice for Sita and Lakshmana.",
       },
       {
         kind: "scene",

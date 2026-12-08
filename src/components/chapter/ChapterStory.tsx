@@ -139,7 +139,7 @@ export function ChapterStory({
         }
         gsap.from(beat.querySelectorAll("[data-beat-part], [data-beat-label]"), {
           y: 24,
-          autoAlpha: 0,
+          opacity: 0,
           duration: 1,
           ease: "expo.out",
           stagger: 0.1,
@@ -175,7 +175,7 @@ export function ChapterStory({
                   className="transition-[scale,translate] duration-[1600ms] ease-[var(--ease-gallery)]"
                   style={cropStyle(frameFor(painting, beats, active), aspect)}
                 >
-                  <Image src={painting.src} alt="" fill sizes="100vw" priority={i === 0} className="object-cover" />
+                  <Image src={painting.src} alt="" fill sizes="100vw" loading={i === 0 ? "eager" : "lazy"} className="object-cover" />
                 </div>
               </div>
             );

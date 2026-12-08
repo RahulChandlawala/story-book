@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { chapterHref, coverStyle } from "@/components/chapter/ChapterParts";
 import { FRAME, SIDE_ACCENT } from "@/components/story/Characters";
+import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { appearancesOf } from "@/content/chapters";
 import { characterSides, characterSlug, characters, getCharacter } from "@/content/characters";
 import { kandas } from "@/content/kandas";
@@ -22,7 +23,16 @@ export async function generateMetadata({ params }: PageProps<"/characters/[slug]
   return {
     title: character.name,
     description: character.about,
-    openGraph: { images: [{ url: character.painting.src }] },
+    alternates: { canonical: `/characters/${slug}` },
+    openGraph: {
+      type: "profile",
+      url: `/characters/${slug}`,
+      title: `${character.name}: ${character.role}`,
+      description: character.about,
+      images: [
+        { url: character.painting.src, width: character.painting.width, height: character.painting.height, alt: character.painting.alt },
+      ],
+    },
   };
 }
 
@@ -56,6 +66,20 @@ async function CharacterContent({ params }: { params: Params }) {
 
   return (
     <article className="ground-bone min-h-dvh pt-[calc(var(--header-h)+4rem)] pb-28">
+      <JsonLd
+        data={{
+          "@type": "ProfilePage",
+          url: absolute(`/characters/${slug}`),
+          mainEntity: {
+            "@type": "Person",
+            name: character.name,
+            alternateName: character.devanagari,
+            description: character.about,
+            image: absolute(character.painting.src),
+            subjectOf: ramayana,
+          },
+        }}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Link href="/#epic" className="label border-b border-current pb-1 hover:opacity-60">
           All characters
@@ -74,7 +98,8 @@ async function CharacterContent({ params }: { params: Params }) {
                     src={character.painting.src}
                     alt={`${character.name}, from ${character.painting.title}`}
                     fill
-                    priority
+                    preload
+                    fetchPriority="high"
                     sizes="(min-width: 768px) 80vw, 160vw"
                     className="object-cover"
                   />

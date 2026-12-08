@@ -17,4 +17,4 @@ export const duration = {
 } as const;
 
 /** The resting state for content revealed by `[data-reveal]`. */
-export const shown = { autoAlpha: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" } as const;
+export const shown = { opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" } as const;

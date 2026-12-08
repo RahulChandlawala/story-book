@@ -58,7 +58,7 @@ export const sundaraChapters: Chapter[] = [
     kanda: "sundara",
     slug: "the-city-of-gold",
     title: "The City of Gold",
-    summary: "A night search through Ravana's city.",
+    summary: "A night search through Ravana’s city.",
     cover: at(paintings.hanumanBeforeRavana, 0.35, 0.3, 1.2),
     cast: ["Hanuman", "Ravana"],
     beats: [
@@ -70,7 +70,7 @@ export const sundaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.hanumanBeforeRavana, 0.1, 0.3, 2.4),
-        text: "Lanka's guardian spirit bars the way. He knocks her down with his left fist, and she lets him pass.",
+        text: "Lanka’s guardian spirit bars the way. He knocks her down with his left fist, and she lets him pass.",
       },
       {
         kind: "scene",
@@ -125,12 +125,12 @@ export const sundaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.hanumanFindsSita, 0.82, 0.13, 3.4),
-        text: "Softly, from the branches, Hanuman begins to tell Rama's story.",
+        text: "Softly, from the branches, Hanuman begins to tell Rama’s story.",
       },
       {
         kind: "scene",
         frame: at(paintings.sundara, 0.5, 0.55, 1.3),
-        text: "He comes down and gives her Rama's ring. She holds it as if she were holding Rama.",
+        text: "He comes down and gives her Rama’s ring. She holds it as if she were holding Rama.",
       },
       {
         kind: "scene",
@@ -149,13 +149,13 @@ export const sundaraChapters: Chapter[] = [
     slug: "the-burning-of-lanka",
     title: "The Burning of Lanka",
     summary: "A messenger is set on fire, and the city burns.",
-    cover: at(paintings.lankaDahan, 0.5, 0.45, 1.1),
+    cover: at(paintings.lankaDahan, 0.5, 0.04, 1),
     cast: ["Hanuman", "Indrajit", "Ravana", "Vibhishana", "Rama"],
     beats: [
       {
         kind: "scene",
         frame: at(paintings.meghanada, 0.426, 0.357, 3),
-        text: "To test Lanka's strength, Hanuman wrecks the grove and routs its guards. Ravana's son Indrajit binds him with a weapon of Brahma.",
+        text: "To test Lanka’s strength, Hanuman wrecks the grove and routs its guards. Ravana’s son Indrajit binds him with a weapon of Brahma.",
       },
       {
         kind: "scene",
@@ -170,7 +170,7 @@ export const sundaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.hanumanBeforeRavana, 0.82, 0.68, 2.4),
-        text: "Instead they wrap Hanuman's tail in oiled cloth and set it alight.",
+        text: "Instead they wrap Hanuman’s tail in oiled cloth and set it alight.",
       },
       {
         kind: "scene",
@@ -185,7 +185,7 @@ export const sundaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.honeyGrove, 0.25, 0.4, 1.6),
-        text: "He leaps back across the sea. The vanaras celebrate by raiding Sugriva's honey grove.",
+        text: "He leaps back across the sea. The vanaras celebrate by raiding Sugriva’s honey grove.",
       },
       {
         kind: "scene",

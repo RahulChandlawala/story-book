@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div className="grid gap-14 md:grid-cols-2">
           <div>
             <h2 className="font-display text-5xl">
-              Sources<span className="ml-3 label align-top text-[0.6rem] opacity-60">and credits</span>
+              Sources{" "}<span className="ml-2 label align-top text-[0.6rem] opacity-60">and credits</span>
             </h2>
             <p className="mt-8 max-w-md text-sm leading-relaxed opacity-80">
               This telling follows the Valmiki Ramayana. The summaries are our own retellings, not

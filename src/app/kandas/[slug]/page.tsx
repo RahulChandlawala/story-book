@@ -6,6 +6,7 @@ import Image from "next/image";
 import { chapterHref, coverStyle } from "@/components/chapter/ChapterParts";
 import { ContinueReading, ReadMark } from "@/components/chapter/ProgressMarks";
 import { Painting } from "@/components/ui/Painting";
+import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { chapterId, getChapter } from "@/content/chapters";
 import { getKanda, kandas } from "@/content/kandas";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
@@ -21,7 +22,13 @@ export async function generateMetadata({ params }: PageProps<"/kandas/[slug]">):
   return {
     title: kanda.name,
     description: kanda.intro,
-    openGraph: { images: [{ url: kanda.painting.src }] },
+    alternates: { canonical: `/kandas/${kanda.slug}` },
+    openGraph: {
+      url: `/kandas/${kanda.slug}`,
+      title: `${kanda.name}: ${kanda.meaning}`,
+      description: kanda.epithet,
+      images: [{ url: kanda.painting.src, width: kanda.painting.width, height: kanda.painting.height, alt: kanda.painting.alt }],
+    },
   };
 }
 
@@ -43,6 +50,17 @@ async function KandaContent({ params }: { params: Params }) {
 
   return (
     <article className="ground-bone min-h-dvh pt-[calc(var(--header-h)+4rem)] pb-28">
+      <JsonLd
+        data={{
+          "@type": "CreativeWorkSeries",
+          name: kanda.name,
+          alternateName: kanda.devanagari,
+          description: kanda.intro,
+          url: absolute(`/kandas/${kanda.slug}`),
+          image: absolute(kanda.painting.src),
+          isBasedOn: ramayana,
+        }}
+      />
       <div className="mx-auto max-w-6xl px-6">
         <Link href={`/#kanda-${kanda.slug}`} className="label border-b border-current pb-1 hover:opacity-60">
           Back to the journey
@@ -55,8 +73,8 @@ async function KandaContent({ params }: { params: Params }) {
           <h1 className="mt-6 font-display text-[clamp(3.5rem,11vw,9rem)] leading-[0.85]">
             <span data-split="chars" data-reveal className="inline-block">
               {kanda.name.replace(" Kanda", "")}
-            </span>
-            <span className="label ml-3 align-top opacity-70">Kanda</span>
+            </span>{" "}
+            <span className="label ml-1 align-top opacity-70">Kanda</span>
           </h1>
           <p className="mt-4 font-display text-xl italic opacity-70">{kanda.meaning}</p>
           <p lang="sa" className="mt-3 font-sanskrit text-2xl text-gold">
@@ -65,7 +83,7 @@ async function KandaContent({ params }: { params: Params }) {
         </header>
 
         <div className="mx-auto mt-16 max-w-2xl">
-          <Painting painting={kanda.painting} sizes="(min-width: 768px) 672px, 90vw" priority />
+          <Painting painting={kanda.painting} sizes="(min-width: 768px) 672px, 90vw" preload />
         </div>
 
         <p className="mx-auto mt-16 max-w-xl text-center text-sm leading-relaxed">{kanda.intro}</p>

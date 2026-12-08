@@ -78,13 +78,13 @@ export function JourneyMap() {
         <div className="mx-auto grid h-full max-w-6xl items-center gap-6 px-6 pt-[var(--header-h)] md:grid-cols-[1fr_1.2fr]">
           <div className="pt-6 md:pt-0">
             <h2 id="journey-title" className="font-display leading-none">
-              <span className="block text-2xl italic">the</span>
+              <span className="block text-2xl italic">the</span>{" "}
               <span data-split="chars" data-reveal className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">Journey</span>
             </h2>
             <p className="label mt-4 opacity-70">Ayodhya to Lanka, and home again</p>
             <ul className="mt-8 hidden space-y-2 md:block" aria-label="Legend">
               <li className="label flex items-center gap-3 opacity-80">
-                <span className="h-px w-8 bg-bone-soft" /> Rama&apos;s road
+                <span className="h-px w-8 bg-bone-soft" /> Rama&rsquo;s road
               </li>
               <li className="label flex items-center gap-3 opacity-80">
                 <span className="h-px w-8 bg-kumkum" /> Sita carried away
@@ -94,7 +94,7 @@ export function JourneyMap() {
               </li>
             </ul>
             <p className="mt-10 hidden max-w-xs text-xs opacity-50 md:block">
-              Places as traditionally identified; the map is schematic, and Lanka&apos;s location is debated.
+              Places as traditionally identified; the map is schematic, and Lanka&rsquo;s location is debated.
             </p>
           </div>
 

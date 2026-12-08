@@ -47,8 +47,8 @@ export function AnimationDirector() {
           onEnter: (els) =>
             gsap.fromTo(
               els,
-              { y: 36, autoAlpha: 0 },
-              { y: 0, autoAlpha: 1, duration: 1.2, ease: "expo.out", stagger: 0.08 },
+              { y: 36, opacity: 0 },
+              { y: 0, opacity: 1, duration: 1.2, ease: "expo.out", stagger: 0.08 },
             ),
         });
 
@@ -57,8 +57,8 @@ export function AnimationDirector() {
           const tl = gsap.timeline({ scrollTrigger: { trigger: frame, start: "top 82%", once: true } });
           tl.fromTo(
             frame,
-            { clipPath: "inset(12% 12% 12% 12%)", autoAlpha: 0 },
-            { clipPath: "inset(0% 0% 0% 0%)", autoAlpha: 1, duration: 1.6, ease: "expo.inOut" },
+            { clipPath: "inset(12% 12% 12% 12%)", opacity: 0 },
+            { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 1.6, ease: "expo.inOut" },
           );
           if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 2, ease: "expo.out" }, 0);
         });
@@ -125,21 +125,21 @@ function heroIntro() {
     .timeline({ defaults: { ease: "expo.out" }, delay: 0.15 })
     .fromTo(
       "[data-hero=frame]",
-      { clipPath: "inset(50% 50% 50% 50%)", autoAlpha: 1 },
+      { clipPath: "inset(50% 50% 50% 50%)", opacity: 1 },
       { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "expo.inOut" },
     )
     .fromTo("[data-hero=frame] img", { scale: 1.4 }, { scale: 1, duration: 2.6 }, 0.2)
     .fromTo(
       "[data-hero=letter]",
-      { yPercent: 105, autoAlpha: 0 },
-      { yPercent: 0, autoAlpha: 1, duration: 1.4, stagger: 0.06 },
+      { yPercent: 105, opacity: 0 },
+      { yPercent: 0, opacity: 1, duration: 1.4, stagger: 0.06 },
       0.9,
     )
-    .fromTo("[data-hero=detail]", { y: 16, autoAlpha: 0 }, { ...shown, duration: 1, stagger: 0.1 }, 1.5);
+    .fromTo("[data-hero=detail]", { y: 16, opacity: 0 }, { ...shown, duration: 1, stagger: 0.1 }, 1.5);
 
   // As the reader scrolls on, the title widens apart and the painting sinks.
   const scrub = { trigger: "[data-hero=section]", start: "top top", end: "bottom top", scrub: 0.5 };
-  gsap.to("[data-hero=title]", { letterSpacing: "0.12em", autoAlpha: 0.2, ease: "none", scrollTrigger: scrub });
+  gsap.to("[data-hero=title]", { letterSpacing: "0.12em", opacity: 0.2, ease: "none", scrollTrigger: scrub });
   gsap.to("[data-hero=frame]", { yPercent: 18, ease: "none", scrollTrigger: scrub });
 }
 
@@ -176,16 +176,16 @@ function sceneCamera(scene: HTMLElement) {
 
   // Establishing view behind the title card.
   gsap.set(camera, { scale: 1.12, x: 0, y: 0 });
-  tl.to(title, { autoAlpha: 0, y: -40, duration: 0.6, ease: "power1.in" })
-    .to(veil, { autoAlpha: 0, duration: 0.6 }, "<");
+  tl.to(title, { opacity: 0, y: -40, duration: 0.6, ease: "power1.in" })
+    .to(veil, { opacity: 0, duration: 0.6 }, "<");
 
   shots.forEach((shot, i) => {
     tl.to(camera, { x: () => offset(shot, "x"), y: () => offset(shot, "y"), scale: shot.zoom, duration: 1.2 }, i === 0 ? "<0.2" : ">");
-    tl.fromTo(captions[i], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power2.out" }, "-=0.35");
+    tl.fromTo(captions[i], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, "-=0.35");
     tl.to(dots[i] ?? {}, { backgroundColor: "#e6e1d8", scaleY: 1.6, duration: 0.3 }, "<");
     tl.to({}, { duration: 0.8 }); // hold the shot while the reader looks
     if (i < shots.length - 1) {
-      tl.to(captions[i], { autoAlpha: 0, y: -30, duration: 0.35, ease: "power1.in" });
+      tl.to(captions[i], { opacity: 0, y: -30, duration: 0.35, ease: "power1.in" });
       tl.to(dots[i] ?? {}, { backgroundColor: "rgba(230,225,216,0.3)", scaleY: 1, duration: 0.3 }, "<");
     }
   });
@@ -197,7 +197,7 @@ function sceneCamera(scene: HTMLElement) {
   });
   exit
     .to([stage, captionLayer].filter((el) => el !== null), { yPercent: 45, scale: 0.9, transformOrigin: "50% 0%" }, 0)
-    .fromTo(shade, { autoAlpha: 0 }, { autoAlpha: 0.75 }, 0);
+    .fromTo(shade, { opacity: 0 }, { opacity: 0.75 }, 0);
 }
 
 /**
@@ -217,7 +217,7 @@ function splitReveal(el: HTMLElement) {
   const pieces = chars ? split.chars : split.words;
   // Hide below the mask now; rise once the title scrolls into view.
   gsap.set(pieces, { yPercent: 115 });
-  gsap.set(el, { autoAlpha: 1 });
+  gsap.set(el, { opacity: 1 });
   ScrollTrigger.create({
     trigger: el,
     start: "top 90%",
@@ -245,8 +245,8 @@ function chapterCover(cover: HTMLElement) {
 
   const scrub = { trigger: cover, start: "top top", end: "bottom top", scrub: 0.5 };
   gsap.to(image, { yPercent: 22, ease: "none", scrollTrigger: scrub });
-  gsap.to(content, { y: -120, autoAlpha: 0, ease: "power1.in", scrollTrigger: scrub });
-  gsap.fromTo(shade, { autoAlpha: 0 }, { autoAlpha: 1, ease: "none", scrollTrigger: scrub });
+  gsap.to(content, { y: -120, opacity: 0, ease: "power1.in", scrollTrigger: scrub });
+  gsap.fromTo(shade, { opacity: 0 }, { opacity: 1, ease: "none", scrollTrigger: scrub });
 }
 
 /** Character arches open from the ground up, the portrait settling inside. */
@@ -254,7 +254,7 @@ function archReveal(cards: Element[]) {
   const pick = (selector: string) => cards.map((card) => card.querySelector(selector)).filter((el) => el !== null);
   gsap
     .timeline()
-    .set(cards, { autoAlpha: 1 })
+    .set(cards, { opacity: 1 })
     .fromTo(
       pick("[data-arch-frame]"),
       { clipPath: "inset(100% 0% 0% 0%)" },
@@ -262,7 +262,7 @@ function archReveal(cards: Element[]) {
       0,
     )
     .fromTo(pick("[data-arch-image]"), { scale: 1.35 }, { scale: 1, duration: 2.2, ease: "expo.out", stagger: 0.09 }, 0.2)
-    .fromTo(pick("[data-arch-text]"), { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.09 }, 0.7);
+    .fromTo(pick("[data-arch-text]"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.09 }, 0.7);
 }
 
 /**
@@ -303,8 +303,8 @@ function journeyMap(section: HTMLElement) {
       }
     });
     const stops = gsap.utils.toArray<SVGGElement>("[data-journey-stop]", step);
-    gsap.set(stops, { autoAlpha: 0, scale: 0.6 });
-    tl.to(stops, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, "-=0.1");
+    gsap.set(stops, { opacity: 0, scale: 0.6 });
+    tl.to(stops, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, "-=0.1");
     tl.to({}, { duration: 0.35 });
   });
 }

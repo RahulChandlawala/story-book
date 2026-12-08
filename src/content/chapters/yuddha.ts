@@ -12,7 +12,7 @@ export const yuddhaChapters: Chapter[] = [
   {
     kanda: "yuddha",
     slug: "vibhishanas-refuge",
-    title: "Vibhishana's Refuge",
+    title: "Vibhishana’s Refuge",
     summary: "A brother leaves Lanka, and the ocean is asked for a way across.",
     cover: at(paintings.vibhishana, 0.6, 0.35, 1.2),
     cast: ["Vibhishana", "Ravana", "Sugriva", "Rama"],
@@ -20,7 +20,7 @@ export const yuddhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.hanumanBeforeRavana, 0.2, 0.6, 2.2),
-        text: "In Lanka, Ravana's council calls for war. Only his brother Vibhishana tells him to give Sita back.",
+        text: "In Lanka, Ravana’s council calls for war. Only his brother Vibhishana tells him to give Sita back.",
       },
       {
         kind: "scene",
@@ -30,7 +30,7 @@ export const yuddhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.sugriva, 0.44, 0.44, 2.4),
-        text: "Sugriva does not trust him: a rakshasa, and Ravana's own brother.",
+        text: "Sugriva does not trust him: a rakshasa, and Ravana’s own brother.",
       },
       {
         kind: "scene",
@@ -87,13 +87,13 @@ export const yuddhaChapters: Chapter[] = [
         frame: at(paintings.setu, 0.35, 0.45, 2.4),
         note: {
           source: "Stones and a squirrel",
-          note: "Stones that float because Rama's name is written on them, and the little squirrel who helps carry sand, come from later and regional tellings. In Valmiki, the sea god promises to bear the bridge up.",
+          note: "Stones that float because Rama’s name is written on them, and the little squirrel who helps carry sand, come from later and regional tellings. In Valmiki, the sea god promises to bear the bridge up.",
         },
       },
       {
         kind: "scene",
         frame: at(paintings.yuddha, 0.5, 0.5, 1),
-        text: "The army crosses and camps before Lanka's golden walls.",
+        text: "The army crosses and camps before Lanka’s golden walls.",
       },
     ],
   },
@@ -113,7 +113,7 @@ export const yuddhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.meghanada, 0.426, 0.357, 3),
-        text: "Ravana's son Indrajit fights unseen from the clouds, and binds Rama and Lakshmana with arrows that turn into serpents.",
+        text: "Ravana’s son Indrajit fights unseen from the clouds, and binds Rama and Lakshmana with arrows that turn into serpents.",
       },
       {
         kind: "scene",
@@ -128,7 +128,7 @@ export const yuddhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.herbs, 0.5, 0.5, 1),
-        text: "Again and again the brothers fall. When Lakshmana is struck down, the army's healer names herbs that grow only in the Himalaya.",
+        text: "Again and again the brothers fall. When Lakshmana is struck down, the army’s healer names herbs that grow only in the Himalaya.",
       },
       {
         kind: "scene",
@@ -163,7 +163,7 @@ export const yuddhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.killingOfRavana, 0.2, 0.35, 2.4),
-        text: "Rama cuts off Ravana's heads, and each one grows back.",
+        text: "Rama cuts off Ravana’s heads, and each one grows back.",
       },
       {
         kind: "scene",
@@ -173,7 +173,7 @@ export const yuddhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.yuddha, 0.3, 0.55, 2.2),
-        text: "Ravana falls. Rama tells Vibhishana to give his brother a king's funeral: enmity ends with death.",
+        text: "Ravana falls. Rama tells Vibhishana to give his brother a king’s funeral: enmity ends with death.",
       },
       {
         kind: "scene",
@@ -185,7 +185,7 @@ export const yuddhaChapters: Chapter[] = [
         frame: at(paintings.sundara, 0.5, 0.5, 1),
         note: {
           source: "A shadow Sita",
-          note: "Some later tellings, such as the Adhyatma Ramayana and Tulsidas's Ramcharitmanas, say the real Sita waited safe within the fire all along, and only a shadow of her was taken to Lanka.",
+          note: "Some later tellings, such as the Adhyatma Ramayana and Tulsidas’s Ramcharitmanas, say the real Sita waited safe within the fire all along, and only a shadow of her was taken to Lanka.",
         },
       },
       {

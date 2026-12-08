@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChapterEnd, ChapterHero, ChapterRail, chapterHref } from "@/components/chapter/ChapterParts";
 import { ChapterStory } from "@/components/chapter/ChapterStory";
+import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { ChapterKeys } from "@/components/chapter/ProgressMarks";
 import { chapters, getChapter, getChapterNeighbours } from "@/content/chapters";
 import { getKanda } from "@/content/kandas";
@@ -18,10 +19,19 @@ export async function generateMetadata({ params }: PageProps<"/kandas/[slug]/[ch
   const chapter = getChapter(slug, chapterSlug);
   const kanda = getKanda(slug);
   if (!chapter || !kanda) return {};
+  const path = `/kandas/${kanda.slug}/${chapter.slug}`;
+  const painting = chapter.cover.painting;
   return {
     title: `${chapter.title} · ${kanda.name}`,
     description: chapter.summary,
-    openGraph: { images: [{ url: chapter.cover.painting.src }] },
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      url: path,
+      title: `${chapter.title}, from the ${kanda.name}`,
+      description: chapter.summary,
+      images: [{ url: painting.src, width: painting.width, height: painting.height, alt: painting.alt }],
+    },
   };
 }
 
@@ -51,6 +61,18 @@ async function ChapterContent({ params }: { params: Params }) {
 
   return (
     <article>
+      <JsonLd
+        data={{
+          "@type": "Article",
+          headline: chapter.title,
+          description: chapter.summary,
+          url: absolute(href),
+          image: absolute(chapter.cover.painting.src),
+          isPartOf: { "@type": "CreativeWorkSeries", name: kanda.name, url: absolute(`/kandas/${kanda.slug}`) },
+          isBasedOn: ramayana,
+          about: chapter.cast.map((name) => ({ "@type": "Person", name })),
+        }}
+      />
       <ChapterHero chapter={chapter} kanda={kanda} number={number} />
       <ChapterRail kanda={kanda} current={chapter.slug} />
       <ChapterStory chapter={chapter} kandaName={kanda.name} href={href} />

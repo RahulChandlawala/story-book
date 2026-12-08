@@ -13,7 +13,7 @@ export const characters: Character[] = [
     devanagari: "राम",
     role: "The prince",
     about:
-      "Eldest son of King Dasharatha, who gives up a throne to keep his father's word.",
+      "Eldest son of King Dasharatha, who gives up a throne to keep his father’s word.",
     side: "ayodhya",
     painting: paintings.panchayatan,
     focus: { x: 0.493, y: 0.303 },
@@ -35,7 +35,7 @@ export const characters: Character[] = [
     devanagari: "लक्ष्मण",
     role: "The ever-loyal brother",
     about:
-      "Rama's younger brother, who leaves home to guard Rama and Sita through fourteen years in the forest.",
+      "Rama’s younger brother, who leaves home to guard Rama and Sita through fourteen years in the forest.",
     side: "ayodhya",
     painting: paintings.panchayatan,
     focus: { x: 0.8, y: 0.313 },
@@ -44,9 +44,9 @@ export const characters: Character[] = [
   {
     name: "Bharata",
     devanagari: "भरत",
-    role: "Rules in Rama's name",
+    role: "Rules in Rama’s name",
     about:
-      "Kaikeyi's son, who refuses the crown won for him and rules in Rama's name until he returns.",
+      "Kaikeyi’s son, who refuses the crown won for him and rules in Rama’s name until he returns.",
     side: "ayodhya",
     painting: paintings.ayodhya,
     focus: { x: 0.405, y: 0.205 },
@@ -68,7 +68,7 @@ export const characters: Character[] = [
     devanagari: "कैकेयी",
     role: "The queen who asks for exile",
     about:
-      "Dasharatha's favourite queen, who claims two old boons: Bharata as king, and Rama in exile.",
+      "Dasharatha’s favourite queen, who claims two old boons: Bharata as king, and Rama in exile.",
     side: "ayodhya",
     painting: paintings.kaikeyi,
     focus: { x: 0.715, y: 0.69 },
@@ -79,7 +79,7 @@ export const characters: Character[] = [
     devanagari: "लव कुश",
     role: "His twin sons",
     about:
-      "Rama and Sita's twin sons, born in Valmiki's hermitage, who sing their father's story to him.",
+      "Rama and Sita’s twin sons, born in Valmiki’s hermitage, who sing their father’s story to him.",
     side: "ayodhya",
     painting: paintings.uttara,
     focus: { x: 0.56, y: 0.33 },
@@ -103,7 +103,7 @@ export const characters: Character[] = [
     devanagari: "सुग्रीव",
     role: "The monkey king",
     about:
-      "A vanara prince driven out by his brother Vali, who becomes Rama's ally and king of Kishkindha.",
+      "A vanara prince driven out by his brother Vali, who becomes Rama’s ally and king of Kishkindha.",
     side: "allies",
     painting: paintings.sugriva,
     focus: { x: 0.44, y: 0.44 },
@@ -171,7 +171,7 @@ export const characters: Character[] = [
     devanagari: "शूर्पणखा",
     role: "His sister",
     about:
-      "Ravana's sister, whose meeting with Rama and Lakshmana sets the war in motion.",
+      "Ravana’s sister, whose meeting with Rama and Lakshmana sets the war in motion.",
     side: "lanka",
     painting: paintings.shurpanakha,
     focus: { x: 0.48, y: 0.47 },
@@ -182,7 +182,7 @@ export const characters: Character[] = [
     devanagari: "कुम्भकर्ण",
     role: "The sleeping giant",
     about:
-      "Ravana's giant brother, who sleeps for months on end. He tells Ravana he is wrong, then fights for him anyway.",
+      "Ravana’s giant brother, who sleeps for months on end. He tells Ravana he is wrong, then fights for him anyway.",
     side: "lanka",
     painting: paintings.kumbhakarna,
     focus: { x: 0.477, y: 0.285 },
@@ -191,9 +191,9 @@ export const characters: Character[] = [
   {
     name: "Indrajit",
     devanagari: "इन्द्रजित्",
-    role: "Ravana's son",
+    role: "Ravana’s son",
     about:
-      "Ravana's son, named for his victory over Indra, who fights unseen from the clouds.",
+      "Ravana’s son, named for his victory over Indra, who fights unseen from the clouds.",
     side: "lanka",
     painting: paintings.meghanada,
     focus: { x: 0.426, y: 0.357 },
@@ -204,7 +204,7 @@ export const characters: Character[] = [
     devanagari: "विभीषण",
     role: "The brother who joins Rama",
     about:
-      "Ravana's younger brother, who urges him to return Sita and, refused, takes refuge with Rama.",
+      "Ravana’s younger brother, who urges him to return Sita and, refused, takes refuge with Rama.",
     side: "lanka",
     painting: paintings.vibhishana,
     focus: { x: 0.661, y: 0.232 },

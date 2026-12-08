@@ -9,7 +9,7 @@ export const journeyStart: JourneyStop = {
   place: "Ayodhya",
   lat: 26.8,
   lon: 82.2,
-  event: "Rama's home",
+  event: "Rama’s home",
   labelSide: "left",
 };
 

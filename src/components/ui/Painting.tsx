@@ -8,7 +8,7 @@ import type { Painting as PaintingData } from "@/types/content";
 export function Painting({
   painting,
   sizes,
-  priority = false,
+  preload = false,
   className = "",
   frameClassName = "",
   captionAlign = "right",
@@ -16,7 +16,8 @@ export function Painting({
 }: {
   painting: PaintingData;
   sizes: string;
-  priority?: boolean;
+  /** The page's main (LCP) image: preload it at high priority. */
+  preload?: boolean;
   className?: string;
   /** Override the frame's aspect ratio or height (default: natural ratio). */
   frameClassName?: string;
@@ -37,7 +38,8 @@ export function Painting({
           alt={painting.alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
+          fetchPriority={preload ? "high" : undefined}
           className="object-cover"
         />
       </div>

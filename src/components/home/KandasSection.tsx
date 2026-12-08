@@ -11,10 +11,10 @@ export function KandasSection() {
       <section aria-labelledby="kandas-title" data-mood="night" className="bg-night py-28 sm:py-36">
         <div className="mx-auto max-w-6xl px-6">
           <h2 id="kandas-title" className="text-center font-display leading-none">
-            <span className="block font-display text-2xl italic">the</span>
+            <span className="block font-display text-2xl italic">the</span>{" "}
             <span data-anim="drift" data-drift="4" data-split="chars" data-reveal className="block text-[clamp(3.5rem,13vw,11rem)] uppercase">
               Seven Kandas
-            </span>
+            </span>{" "}
             <span className="label mt-2 block opacity-60">of the Valmiki Ramayana</span>
           </h2>
 

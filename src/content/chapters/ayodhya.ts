@@ -57,9 +57,9 @@ export const ayodhyaChapters: Chapter[] = [
   {
     kanda: "ayodhya",
     slug: "kaikeyis-boons",
-    title: "Kaikeyi's Boons",
+    title: "Kaikeyi’s Boons",
     summary: "Two old promises, called in on the worst night.",
-    cover: at(paintings.kaikeyi, 0.66, 0.45, 1.2),
+    cover: at(paintings.kaikeyi, 0.66, 0.15, 1),
     cast: ["Kaikeyi", "Dasharatha", "Rama", "Lakshmana", "Sita"],
     beats: [
       {
@@ -85,7 +85,7 @@ export const ayodhyaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.panchayatan, 0.8, 0.313, 3.6),
-        text: "Lakshmana is furious. Rama calms him: a father's promise must be kept.",
+        text: "Lakshmana is furious. Rama calms him: a father’s promise must be kept.",
       },
       {
         kind: "scene",
@@ -103,7 +103,7 @@ export const ayodhyaChapters: Chapter[] = [
     kanda: "ayodhya",
     slug: "into-exile",
     title: "Into Exile",
-    summary: "A chariot leaves the city, and a king's heart breaks.",
+    summary: "A chariot leaves the city, and a king’s heart breaks.",
     cover: at(paintings.exile, 0.45, 0.5, 1.15),
     cast: ["Rama", "Sita", "Lakshmana", "Dasharatha"],
     beats: [
@@ -115,7 +115,7 @@ export const ayodhyaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.exile, 0.69, 0.47, 2.8),
-        text: "The old king stretches out his arms after them until the chariot's dust settles.",
+        text: "The old king stretches out his arms after them until the chariot’s dust settles.",
       },
       {
         kind: "scene",
@@ -125,7 +125,7 @@ export const ayodhyaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.bharadvaja, 0.17, 0.22, 3),
-        text: "At the Ganga, Guha, chief of the Nishadas and Rama's friend, has them ferried across.",
+        text: "At the Ganga, Guha, chief of the Nishadas and Rama’s friend, has them ferried across.",
       },
       {
         kind: "scene",
@@ -157,13 +157,13 @@ export const ayodhyaChapters: Chapter[] = [
     slug: "bharata-at-chitrakuta",
     title: "Bharata at Chitrakuta",
     summary: "A brother who refuses a crown, and a pair of sandals on the throne.",
-    cover: at(paintings.bharataSetsOut, 0.5, 0.5, 1.8),
+    cover: at(paintings.bharataSetsOut, 0.55, 0.8, 1.5),
     cast: ["Bharata", "Rama", "Kaikeyi", "Lakshmana"],
     beats: [
       {
         kind: "scene",
         frame: at(paintings.bharataSetsOut, 0.3, 0.5, 1.5),
-        text: "Messengers bring Bharata home from his uncle's kingdom. He finds his father dead and his brother gone.",
+        text: "Messengers bring Bharata home from his uncle’s kingdom. He finds his father dead and his brother gone.",
       },
       {
         kind: "scene",
@@ -183,12 +183,12 @@ export const ayodhyaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.ayodhya, 0.46, 0.22, 2.6),
-        text: "Bharata falls at Rama's feet and begs him to come back and rule. Rama will not break their father's word.",
+        text: "Bharata falls at Rama’s feet and begs him to come back and rule. Rama will not break their father’s word.",
       },
       {
         kind: "scene",
         frame: at(paintings.ayodhya, 0.17, 0.86, 2.6),
-        text: "So Bharata takes Rama's sandals. He sets them on the throne and rules in their name from the village of Nandigrama.",
+        text: "So Bharata takes Rama’s sandals. He sets them on the throne and rules in their name from the village of Nandigrama.",
       },
       {
         kind: "scene",

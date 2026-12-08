@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Montserrat, Pinyon_Script, Tiro_Devanagari_Sanskrit } from "next/font/google";
+import { Bodoni_Moda, Montserrat, Tiro_Devanagari_Sanskrit } from "next/font/google";
 import { PageCurtain } from "@/components/layout/PageCurtain";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -22,13 +22,6 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const pinyon = Pinyon_Script({
-  variable: "--font-pinyon",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
 const tiro = Tiro_Devanagari_Sanskrit({
   variable: "--font-tiro",
   subsets: ["devanagari", "latin"],
@@ -37,16 +30,20 @@ const tiro = Tiro_Devanagari_Sanskrit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
+  applicationName: site.name,
   keywords: ["Ramayana", "Valmiki", "Rama", "Sita", "Hanuman", "Raja Ravi Varma", "Mewar Ramayana"],
   openGraph: {
     title: site.title,
     description: site.description,
     type: "website",
+    locale: "en",
     siteName: site.name,
-    images: [{ url: "/paintings/rama-varuna.jpg", width: 1280, height: 1766 }],
+    images: [{ url: "/paintings/rama-varuna.jpg", width: 1280, height: 1766, alt: "Rama Conquers Varuna, the Sea God, by Raja Ravi Varma" }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -62,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bodoni.variable} ${montserrat.variable} ${pinyon.variable} ${tiro.variable}`}
+      className={`${bodoni.variable} ${montserrat.variable} ${tiro.variable}`}
       suppressHydrationWarning
     >
       <head>

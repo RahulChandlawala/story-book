@@ -61,7 +61,7 @@ export function Characters() {
     <section id="epic" aria-labelledby="characters-title" className="ground-bone py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <h2 id="characters-title" className="text-center font-display leading-none">
-          <span className="block text-2xl italic">the</span>
+          <span className="block text-2xl italic">the</span>{" "}
           <span data-anim="drift" data-drift="3" data-split="chars" data-reveal className="block text-[clamp(3rem,10vw,8rem)] uppercase">
             Characters
           </span>

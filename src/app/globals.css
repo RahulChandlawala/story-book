@@ -4,7 +4,9 @@
    Design tokens: a gallery catalogue.
    Two grounds (night and bone), one ink, a trace of temple gold.
    ────────────────────────────────────────────────────────────── */
-@theme inline {
+/* Colours stay CSS variables (not inlined), so the light sections below can
+   swap the accents for deeper shades that keep text readable. */
+@theme {
   --color-night: #0a0908;
   --color-night-soft: #151311;
   --color-bone: #dcd6cb;
@@ -12,11 +14,12 @@
   --color-ink: #141210;
   --color-ash: #8a847a;
   --color-gold: #a88449;
-  --color-kumkum: #c2412b;
+  --color-kumkum: #db5640;
+}
 
+@theme inline {
   --font-display: var(--font-bodoni), "Bodoni Moda", Didot, serif;
   --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
   --font-sanskrit: var(--font-tiro), "Tiro Devanagari Sanskrit", serif;
 
   --ease-gallery: cubic-bezier(0.76, 0, 0.24, 1);
@@ -46,7 +49,7 @@ body {
 }
 
 :focus-visible {
-  outline: 1px solid currentColor;
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
@@ -64,16 +67,21 @@ body {
 @utility ground-bone {
   background: var(--color-bone);
   color: var(--color-ink);
+  /* Deeper accents on the light ground: at least 4.5:1 against bone. */
+  --color-gold: #6e5529;
+  --color-ash: #5c574f;
+  --color-kumkum: #952f1e;
 }
 
-/* Elements animated by GSAP start hidden only when scripting will run. */
+/* Elements animated by GSAP start transparent only when scripting will run.
+   Opacity, not visibility, so screen readers can still reach the content. */
 .js [data-reveal] {
-  visibility: hidden;
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
-    visibility: visible;
+    opacity: 1;
   }
   *,
   *::before,

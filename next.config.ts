@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    // AVIF first (smallest), WebP for browsers without it.
+    formats: ["image/avif", "image/webp"],
+    // The paintings never change, so optimised copies can live for a month.
+    minimumCacheTTL: 2592000,
+  },
   turbopack: {
     rules: {
       "*.css": {

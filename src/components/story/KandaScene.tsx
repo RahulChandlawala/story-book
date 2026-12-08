@@ -65,7 +65,7 @@ export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
         </ol>
 
         {/* Darkens as the scene leaves, under the panel that follows */}
-        <div data-scene-shade aria-hidden="true" className="pointer-events-none invisible absolute inset-0 z-10 bg-night" />
+        <div data-scene-shade aria-hidden="true" className="pointer-events-none opacity-0 absolute inset-0 z-10 bg-night" />
 
         {/* Plate caption */}
         <p className="label absolute right-5 bottom-5 max-w-[60vw] text-right opacity-60 sm:right-8">
@@ -82,7 +82,7 @@ export function KandaScene({ kanda, roman }: { kanda: Kanda; roman: string }) {
           <li
             key={i}
             data-scene-caption
-            className="motion-safe:invisible motion-safe:absolute motion-safe:bottom-[12svh] motion-safe:left-5 motion-safe:max-w-[min(40rem,85vw)] sm:motion-safe:left-10"
+            className="motion-safe:opacity-0 motion-safe:absolute motion-safe:bottom-[12svh] motion-safe:left-5 motion-safe:max-w-[min(40rem,85vw)] sm:motion-safe:left-10"
           >
             <span className="label block opacity-70">
               {String(i + 1).padStart(2, "0")} / {String(shots.length).padStart(2, "0")}

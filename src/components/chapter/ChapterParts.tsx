@@ -30,7 +30,8 @@ export function ChapterHero({ chapter, kanda, number }: { chapter: Chapter; kand
           src={chapter.cover.painting.src}
           alt={chapter.cover.painting.alt}
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover"
           style={coverStyle(chapter.cover)}
@@ -38,7 +39,7 @@ export function ChapterHero({ chapter, kanda, number }: { chapter: Chapter; kand
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-night via-night/45 to-night/20" />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-night/75 to-transparent" />
-      <div data-cover-shade aria-hidden="true" className="invisible absolute inset-0 -z-10 bg-night" />
+      <div data-cover-shade aria-hidden="true" className="opacity-0 absolute inset-0 -z-10 bg-night" />
 
       <div data-cover-content className="mx-auto w-full max-w-6xl px-5 pt-[calc(var(--header-h)+3rem)] pb-14 sm:px-6 sm:pb-20">
         <nav data-anim="rise" data-reveal aria-label="Breadcrumb" className="label flex flex-wrap items-center gap-2 opacity-80">

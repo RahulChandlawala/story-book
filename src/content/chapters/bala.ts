@@ -36,7 +36,7 @@ export const balaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.naradaValmiki, 0.45, 0.78, 2.2),
-        text: "Later, by the river, a hunter's arrow kills one of a pair of krauncha birds. Its mate cries out.",
+        text: "Later, by the river, a hunter’s arrow kills one of a pair of krauncha birds. Its mate cries out.",
       },
       {
         kind: "verse",
@@ -46,7 +46,7 @@ export const balaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.naradaValmiki, 0.622, 0.5, 3),
-        text: "His curse has come out in perfect metre. Brahma appears and asks him to tell Rama's whole story this way.",
+        text: "His curse has come out in perfect metre. Brahma appears and asks him to tell Rama’s whole story this way.",
       },
       {
         kind: "scene",

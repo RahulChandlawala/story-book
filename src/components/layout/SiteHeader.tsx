@@ -148,7 +148,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <ul className="ml-auto hidden items-center gap-1 md:flex">
+          <ul className="ml-auto hidden items-center gap-1 lg:flex">
             {site.nav.map((item) => {
               const isActive = current === item.href.split("#")[1];
               return (
@@ -157,7 +157,7 @@ export function SiteHeader() {
                     href={item.href}
                     onClick={(e) => go(e, item.href)}
                     aria-current={isActive ? "location" : undefined}
-                    className={`group relative block rounded-full px-4 py-2 label transition-colors duration-300 ${
+                    className={`group relative block rounded-full px-4 py-2 label whitespace-nowrap transition-colors duration-300 ${
                       overLight
                         ? isActive
                           ? "text-ink"
@@ -185,7 +185,7 @@ export function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className={`ml-auto flex items-center gap-3 rounded-full border py-2 pr-3 pl-4 transition-colors hover:border-gold hover:text-gold md:ml-2 ${
+            className={`ml-auto flex items-center gap-3 rounded-full border py-2 pr-3 pl-4 transition-colors hover:border-gold hover:text-gold lg:ml-2 ${
               overLight ? "border-ink/25" : "border-bone-soft/25"
             }`}
           >

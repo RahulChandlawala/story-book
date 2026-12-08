@@ -25,12 +25,12 @@ export const uttaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.rajyabhishek, 0.33, 0.62, 2.6),
-        text: "His allies go home laden with gifts. Hanuman asks for only one thing: to live as long as Rama's story is told.",
+        text: "His allies go home laden with gifts. Hanuman asks for only one thing: to live as long as Rama’s story is told.",
       },
       {
         kind: "scene",
         frame: at(paintings.rajyabhishek, 0.38, 0.35, 2.6),
-        text: "Sages come to court. Agastya tells the old history of Ravana's family, and of Hanuman's childhood.",
+        text: "Sages come to court. Agastya tells the old history of Ravana’s family, and of Hanuman’s childhood.",
       },
       {
         kind: "scene",
@@ -47,7 +47,7 @@ export const uttaraChapters: Chapter[] = [
   {
     kanda: "uttara",
     slug: "sitas-exile",
-    title: "Sita's Exile",
+    title: "Sita’s Exile",
     summary: "What the city whispers, and what a king decides.",
     cover: at(paintings.hermitageNadaun, 0.25, 0.62, 1.4),
     cast: ["Rama", "Sita", "Lakshmana", "Valmiki"],
@@ -55,7 +55,7 @@ export const uttaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.rajyabhishek, 0.8, 0.55, 2),
-        text: "Rama asks a friend what people say about him in the city. Reluctantly, the friend tells him: they question Sita's years in Ravana's house.",
+        text: "Rama asks a friend what people say about him in the city. Reluctantly, the friend tells him: they question Sita’s years in Ravana’s house.",
       },
       {
         kind: "scene",
@@ -92,7 +92,7 @@ export const uttaraChapters: Chapter[] = [
         frame: at(paintings.hermitageNadaun, 0.5, 0.5, 1),
         note: {
           source: "Many readings",
-          note: "Sita's exile is one of the most debated parts of the epic. Many scholars think the Uttara Kanda was added to Valmiki's poem later, and Tulsidas's Ramcharitmanas leaves this episode out.",
+          note: "Sita’s exile is one of the most debated parts of the epic. Many scholars think the Uttara Kanda was added to Valmiki’s poem later, and Tulsidas’s Ramcharitmanas leaves this episode out.",
         },
       },
     ],
@@ -140,7 +140,7 @@ export const uttaraChapters: Chapter[] = [
         frame: at(paintings.sitaLavaKusha, 0.18, 0.6, 2.6),
         note: {
           source: "The horse",
-          note: "In many later tellings, among them Bhavabhuti's play Uttararamacharita, the boys capture Rama's sacrificial horse and fight his army. Valmiki's Uttara Kanda has no such battle.",
+          note: "In many later tellings, among them Bhavabhuti’s play Uttararamacharita, the boys capture Rama’s sacrificial horse and fight his army. Valmiki’s Uttara Kanda has no such battle.",
         },
       },
     ],
@@ -201,7 +201,7 @@ export const uttaraChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.naradaValmiki, 0.622, 0.5, 3),
-        text: "And Valmiki's poem goes on being sung.",
+        text: "And Valmiki’s poem goes on being sung.",
       },
     ],
   },

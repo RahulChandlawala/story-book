@@ -53,7 +53,7 @@ export const kishkindhaChapters: Chapter[] = [
     kanda: "kishkindha",
     slug: "friendship-before-fire",
     title: "Friendship Before Fire",
-    summary: "Two exiles become allies, and Sita's jewels come to light.",
+    summary: "Two exiles become allies, and Sita’s jewels come to light.",
     cover: at(paintings.ramaKillsVali, 0.48, 0.18, 1.6),
     cast: ["Rama", "Sugriva", "Hanuman", "Lakshmana"],
     beats: [
@@ -70,7 +70,7 @@ export const kishkindhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.panchayatan, 0.8, 0.313, 3.6),
-        text: "Lakshmana does not know the bracelets or the earrings. But he knows the anklets: he saw them each day as he bowed at Sita's feet.",
+        text: "Lakshmana does not know the bracelets or the earrings. But he knows the anklets: he saw them each day as he bowed at Sita’s feet.",
       },
       {
         kind: "scene",
@@ -110,12 +110,12 @@ export const kishkindhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.ramaKillsVali, 0.2, 0.85, 2.6),
-        text: "Lakshmana hangs a flowering vine around Sugriva's neck, and he challenges Vali again.",
+        text: "Lakshmana hangs a flowering vine around Sugriva’s neck, and he challenges Vali again.",
       },
       {
         kind: "scene",
         frame: at(paintings.valiDying, 0.68, 0.55, 2.8),
-        text: "Vali's wife Tara begs him not to go: Sugriva would not come back unless he had found a powerful friend.",
+        text: "Vali’s wife Tara begs him not to go: Sugriva would not come back unless he had found a powerful friend.",
       },
       {
         kind: "scene",
@@ -137,13 +137,13 @@ export const kishkindhaChapters: Chapter[] = [
         frame: at(paintings.valiDying, 0.15, 0.45, 2.6),
         note: {
           source: "A long debate",
-          note: "Whether Rama was right to shoot from concealment has been argued for centuries. Valmiki gives both Vali's charge and Rama's reply in full, and commentators read them differently.",
+          note: "Whether Rama was right to shoot from concealment has been argued for centuries. Valmiki gives both Vali’s charge and Rama’s reply in full, and commentators read them differently.",
         },
       },
       {
         kind: "scene",
         frame: at(paintings.valiDying, 0.3, 0.75, 2.8),
-        text: "Vali places his son Angada in Sugriva's care, and dies in Tara's arms.",
+        text: "Vali places his son Angada in Sugriva’s care, and dies in Tara’s arms.",
       },
     ],
   },
@@ -193,7 +193,7 @@ export const kishkindhaChapters: Chapter[] = [
       {
         kind: "scene",
         frame: at(paintings.vibhishana, 0.797, 0.2, 3.4),
-        text: "The southern party reaches the ocean. Sampati, Jatayu's brother, tells them Sita is in Lanka, and the old bear Jambavan reminds Hanuman that he can leap the sea.",
+        text: "The southern party reaches the ocean. Sampati, Jatayu’s brother, tells them Sita is in Lanka, and the old bear Jambavan reminds Hanuman that he can leap the sea.",
       },
     ],
   },
