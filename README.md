@@ -128,6 +128,7 @@ Pages, the sitemap, the character "Appears in" lists and the 404 proxy all pick 
 - **Images:** they are served as AVIF or WebP through `next/image`, and only each page's main image is preloaded.
 - **Loading:** the Three.js background is split into its own bundle. It loads only on the client once the page is idle, and only when the device supports WebGL and the reader hasn't asked for reduced motion or data saving.
 - **Sound:** optional ambient sound, off by default and remembered per browser. It is synthesised live with the Web Audio API (a drone, wind, waves, bells, birds and drums, mixed differently for each kanda), so there are no audio files. It starts only after a tap, pauses in background tabs, and muting suspends the audio engine completely. The code is in `src/lib/audio/`.
+- **Offline reading:** a small hand-written service worker (`public/sw.js`, registered in production only) keeps the pages and paintings a reader has opened, so they open again without a connection. Pages are fetched fresh when online and served from the saved copy when the network fails or is slow; a page never opened shows a short offline page in the reader's language. Nothing is downloaded in advance, and the saved copies are capped. When the site changes, bump `VERSION` in `sw.js` to clear old copies.
 - **SEO:** canonical URLs, Open Graph cards, a sitemap with images, and schema.org data (WebSite, CreativeWorkSeries, Article and ProfilePage).
 
 ## Deployment

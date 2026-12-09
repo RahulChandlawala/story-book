@@ -5,6 +5,7 @@ import { SiteHeader, type MenuKanda, type NavItem } from "@/components/layout/Si
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Atmosphere } from "@/components/three/Atmosphere";
 import { SmoothScroll } from "@/lib/smooth-scroll";
+import { OfflineSupport } from "@/lib/offline";
 import { site } from "@/content/site";
 import { locales, ogLocale } from "@/i18n/locales";
 import { library } from "@/i18n/server";
@@ -108,6 +109,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {ui.skip}
         </a>
         <SmoothScroll />
+        <OfflineSupport message={ui.offline} />
         <SiteHeader nav={nav} kandas={menuKandas} />
         <main id="main" className="flex-1">
           {children}
