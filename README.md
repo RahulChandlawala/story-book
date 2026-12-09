@@ -127,6 +127,7 @@ Pages, the sitemap, the character "Appears in" lists and the 404 proxy all pick 
 - **Navigation:** every page has a skip link, visible focus outlines, a labelled navigation and correct heading order. Devanagari text is marked `lang="sa"`.
 - **Images:** they are served as AVIF or WebP through `next/image`, and only each page's main image is preloaded.
 - **Loading:** the Three.js background is split into its own bundle. It loads only on the client once the page is idle, and only when the device supports WebGL and the reader hasn't asked for reduced motion or data saving.
+- **Sound:** optional ambient sound, off by default and remembered per browser. It is synthesised live with the Web Audio API (a drone, wind, waves, bells, birds and drums, mixed differently for each kanda), so there are no audio files. It starts only after a tap, pauses in background tabs, and muting suspends the audio engine completely. The code is in `src/lib/audio/`.
 - **SEO:** canonical URLs, Open Graph cards, a sitemap with images, and schema.org data (WebSite, CreativeWorkSeries, Article and ProfilePage).
 
 ## Deployment

@@ -4,6 +4,7 @@ import { Characters } from "@/components/story/Characters";
 import { JourneyMap } from "@/components/story/JourneyMap";
 import { KandasSection } from "@/components/home/KandasSection";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
+import { SceneMoods } from "@/lib/audio/sound";
 import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { alternates } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
@@ -33,6 +34,7 @@ export default async function HomePage() {
       <KandasSection />
       {/* Last, so it hydrates with the content it animates. */}
       <AnimationDirector />
+      <SceneMoods />
     </>
   );
 }

@@ -7,6 +7,7 @@ import { ContinueReading } from "@/components/chapter/ProgressMarks";
 import { usePage } from "@/i18n/client";
 import { localePath } from "@/i18n/locales";
 import { ui } from "@/i18n/ui";
+import { SoundToggle } from "@/lib/audio/sound";
 import type { AltName } from "@/types/content";
 
 export interface NavItem {
@@ -206,6 +207,8 @@ export function SiteHeader({ nav, kandas }: { nav: NavItem[]; kandas: MenuKanda[
           >
             {t.switcher.label}
           </a>
+
+          <SoundToggle on={t.sound.on} off={t.sound.off} className={overLight ? "text-ink/70" : "text-bone-soft/80"} />
 
           <button
             type="button"

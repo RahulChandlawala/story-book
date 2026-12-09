@@ -9,6 +9,7 @@ import { chapters } from "@/content/chapters";
 import { alternates } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
+import { Mood } from "@/lib/audio/sound";
 
 /** Only written chapters are built; any other path renders the 404 page. */
 export function generateStaticParams() {
@@ -87,6 +88,7 @@ async function ChapterContent({ params }: { params: Params }) {
         next={next ? to(next.available ? chapterHref(next.kanda, next.slug) : `/kandas/${next.kanda}`) : undefined}
       />
       <AnimationDirector />
+      <Mood name={kanda.slug} />
     </article>
   );
 }

@@ -12,6 +12,7 @@ import { kandas as sourceKandas } from "@/content/kandas";
 import { alternates } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
+import { Mood } from "@/lib/audio/sound";
 
 export function generateStaticParams() {
   return sourceKandas.map((k) => ({ slug: k.slug }));
@@ -143,6 +144,7 @@ async function KandaContent({ params }: { params: Params }) {
         </section>
       </div>
       <AnimationDirector />
+      <Mood name={kanda.slug} />
     </article>
   );
 }
