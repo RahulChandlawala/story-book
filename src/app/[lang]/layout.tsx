@@ -87,7 +87,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const nav: NavItem[] = (["epic", "journey", "kandas", "sources"] as const).map((id) => ({
     id,
     label: ui.nav[id],
-    href: href(`/#${id}`),
+    // Characters has its own page, the family map; the rest are home sections.
+    href: href(id === "epic" ? "/characters" : `/#${id}`),
   }));
   const menuKandas: MenuKanda[] = kandas.map((k) => ({ slug: k.slug, short: k.short, alt: k.alt }));
 

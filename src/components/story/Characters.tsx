@@ -90,6 +90,12 @@ export async function Characters() {
             </section>
           );
         })}
+
+        <p className="mt-20 text-center">
+          <Link href={href("/characters")} className="label border-b border-current pb-1 hover:opacity-60">
+            {t.family.see} →
+          </Link>
+        </p>
       </div>
     </section>
   );

@@ -84,7 +84,7 @@ async function CharacterContent({ params }: { params: Params }) {
         }}
       />
       <div className="mx-auto max-w-6xl px-6">
-        <Link href={href("/#epic")} className="label border-b border-current pb-1 hover:opacity-60">
+        <Link href={href("/characters")} className="label border-b border-current pb-1 hover:opacity-60">
           {t.character.all}
         </Link>
 

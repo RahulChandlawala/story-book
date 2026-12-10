@@ -7,7 +7,7 @@ import { localePath, locales } from "@/i18n/locales";
 
 /**
  * Every page of the site in every language: home, the seven kandas, their
- * chapters, and the characters. Each entry links its other editions.
+ * chapters, the family map, and the characters. Each entry links its other editions.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${site.url}${path}`;
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...page("/", 1, "/paintings/rama-varuna.jpg"),
     ...kandas.flatMap((k) => page(`/kandas/${k.slug}`, 0.9, k.painting.src)),
     ...chapters.flatMap((c) => page(`/kandas/${c.kanda}/${c.slug}`, 0.8, c.cover.painting.src)),
+    ...page("/characters", 0.7, "/paintings/rama-panchayatan.jpg"),
     ...characters.flatMap((c) => page(`/characters/${characterSlug(c.name)}`, 0.6, c.painting.src)),
   ];
 }

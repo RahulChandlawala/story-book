@@ -7,6 +7,7 @@ import { defaultLocale, splitLocale } from "@/i18n/locales";
 /** Every page that exists, without its language prefix. */
 const PAGES = new Set([
   "/",
+  "/characters",
   ...kandas.map((k) => `/kandas/${k.slug}`),
   ...chapters.map((c) => `/kandas/${c.kanda}/${c.slug}`),
   ...characters.map((c) => `/characters/${characterSlug(c.name)}`),

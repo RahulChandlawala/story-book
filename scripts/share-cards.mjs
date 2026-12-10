@@ -10,6 +10,7 @@
  *
  *   SITE=http://localhost:3000 npm run share-cards    to use another address
  *   ONLY=chapter npm run share-cards                  to make one kind only
+ *                                                     (home, kanda, chapter, character, family)
  *
  * Re-run after changing a title, a summary or a painting's framing, then
  * commit public/share.
@@ -40,6 +41,7 @@ function split(pathname) {
 function describe(route) {
   const parts = route.split("/").filter(Boolean);
   if (parts.length === 0) return { kind: "home", name: "home" };
+  if (parts[0] === "characters" && parts.length === 1) return { kind: "family", name: "family" };
   if (parts[0] === "characters") return { kind: "character", name: `character-${parts[1]}` };
   if (parts.length === 2) return { kind: "kanda", name: `kanda-${parts[1]}` };
   return { kind: "chapter", name: `chapter-${parts[1]}-${parts[2]}` };
@@ -73,6 +75,12 @@ function extract(kind) {
     data.kicker = data.site;
     data.painting = fileOf(inner.querySelector("img"));
     data.arch = inner.getAttribute("style");
+  } else if (kind === "family") {
+    data.title = document.querySelector("h1")?.textContent ?? "";
+    data.sub = meta("og:description").split(/(?<=[.।])\s/)[0];
+    data.kicker = data.site;
+    data.painting = document.querySelector("[data-share-painting]")?.getAttribute("data-share-painting") ?? "";
+    data.crop = { position: "50% 30%", origin: "50% 30%", scale: "1" };
   } else {
     data.title = data.site;
     data.sub = meta("og:title").split(": ").slice(1).join(": ");

@@ -42,7 +42,7 @@ const LIGHT_TOP = /^\/(characters|kandas)\/[^/]+\/?$/;
 
 /** Away from the home page, the nav marks the part of the site the page belongs to. */
 function sectionOf(pathname: string): string | null {
-  if (pathname.startsWith("/characters/")) return "epic";
+  if (pathname === "/characters" || pathname.startsWith("/characters/")) return "epic";
   if (pathname.startsWith("/kandas/")) return "kandas";
   return null;
 }
