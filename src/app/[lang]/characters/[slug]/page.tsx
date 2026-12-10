@@ -7,7 +7,7 @@ import { chapterHref, coverStyle } from "@/components/chapter/ChapterParts";
 import { FRAME, SIDE_ACCENT } from "@/components/story/Characters";
 import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { characterSlug, characters as sourceCharacters } from "@/content/characters";
-import { alternates } from "@/i18n/metadata";
+import { alternates, openGraphBase, shareImage } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
 import { cropStyle } from "@/lib/crop";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
@@ -27,13 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/characters
     description: character.about,
     alternates: links,
     openGraph: {
+      ...openGraphBase(lang),
       type: "profile",
       url: links.canonical,
       title: `${character.name}: ${character.role}`,
       description: character.about,
-      images: [
-        { url: character.painting.src, width: character.painting.width, height: character.painting.height, alt: character.painting.alt },
-      ],
+      images: shareImage(lang, `character-${slug}`, character.painting.alt),
     },
   };
 }

@@ -9,7 +9,7 @@ import { Painting } from "@/components/ui/Painting";
 import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { chapterId } from "@/content/chapters";
 import { kandas as sourceKandas } from "@/content/kandas";
-import { alternates } from "@/i18n/metadata";
+import { alternates, openGraphBase, shareImage } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
 import { Mood } from "@/lib/audio/sound";
@@ -29,10 +29,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/kandas/[sl
     description: kanda.intro,
     alternates: links,
     openGraph: {
+      ...openGraphBase(lang),
       url: links.canonical,
       title: `${kanda.name}: ${kanda.meaning}`,
       description: kanda.epithet,
-      images: [{ url: kanda.painting.src, width: kanda.painting.width, height: kanda.painting.height, alt: kanda.painting.alt }],
+      images: shareImage(lang, `kanda-${kanda.slug}`, kanda.painting.alt),
     },
   };
 }

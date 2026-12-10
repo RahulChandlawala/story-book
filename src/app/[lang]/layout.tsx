@@ -7,7 +7,8 @@ import { Atmosphere } from "@/components/three/Atmosphere";
 import { SmoothScroll } from "@/lib/smooth-scroll";
 import { OfflineSupport } from "@/lib/offline";
 import { site } from "@/content/site";
-import { locales, ogLocale } from "@/i18n/locales";
+import { locales } from "@/i18n/locales";
+import { openGraphBase, shareImage } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
 import "../globals.css";
 
@@ -65,10 +66,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title: ui.site.title,
       description: ui.site.description,
       type: "website",
-      locale: ogLocale[lang],
-      alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
-      siteName: ui.site.name,
-      images: [{ url: "/paintings/rama-varuna.jpg", width: 1280, height: 1766, alt: ui.site.ogAlt }],
+      ...openGraphBase(lang),
+      images: shareImage(lang, "home", ui.site.ogAlt),
     },
     twitter: { card: "summary_large_image" },
   };

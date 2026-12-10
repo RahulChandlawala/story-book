@@ -6,7 +6,7 @@ import { ChapterStory } from "@/components/chapter/ChapterStory";
 import { JsonLd, absolute, ramayana } from "@/components/seo/JsonLd";
 import { ChapterKeys } from "@/components/chapter/ProgressMarks";
 import { chapters } from "@/content/chapters";
-import { alternates } from "@/i18n/metadata";
+import { alternates, openGraphBase, shareImage } from "@/i18n/metadata";
 import { library } from "@/i18n/server";
 import { AnimationDirector } from "@/lib/animation/AnimationDirector";
 import { Mood } from "@/lib/audio/sound";
@@ -30,11 +30,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/kandas/[sl
     description: chapter.summary,
     alternates: links,
     openGraph: {
+      ...openGraphBase(lang),
       type: "article",
       url: links.canonical,
       title: t.chapter.ogTitle(chapter.title, kanda.name),
       description: chapter.summary,
-      images: [{ url: painting.src, width: painting.width, height: painting.height, alt: painting.alt }],
+      images: shareImage(lang, `chapter-${kanda.slug}-${chapter.slug}`, painting.alt),
     },
   };
 }
