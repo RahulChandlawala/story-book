@@ -139,3 +139,24 @@ html.lenis body {
 :lang(hi) svg text {
   letter-spacing: 0;
 }
+
+/* Journey map: a chosen or focused place glows gold; the side notes make room for its chapters. */
+[data-journey-stop-id] {
+  outline: none;
+}
+[data-journey-stop-id] [data-stop-ring] {
+  transition: stroke 0.3s, stroke-opacity 0.3s, stroke-width 0.3s;
+}
+[data-journey-stop-id]:hover [data-stop-ring],
+[data-journey-stop-id]:focus-visible [data-stop-ring],
+[data-journey-stop-id][data-selected] [data-stop-ring] {
+  stroke: var(--color-gold);
+  stroke-opacity: 1;
+  stroke-width: 3;
+}
+[data-journey-stop-id][data-selected] text {
+  fill: var(--color-gold);
+}
+[data-journey-open] [data-journey-aside] {
+  display: none;
+}

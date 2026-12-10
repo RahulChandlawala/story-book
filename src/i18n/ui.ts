@@ -53,6 +53,11 @@ const en = {
     home: "Home",
     homeSub: "after fourteen years",
     mapLabel: (stops: string) => `Map of Rama’s journey: ${stops}; then the flight home to Ayodhya.`,
+    hint: "Tap a place to see what happens there",
+    at: (place: string) => `At ${place}`,
+    close: "Close",
+    stopLabel: (place: string, event: string, n: number) =>
+      `${place}: ${event}. ${n === 1 ? "1 chapter" : `${n} chapters`}`,
   },
   kanda: {
     word: "Kanda",
@@ -221,6 +226,10 @@ const hi: UI = {
     home: "घर",
     homeSub: "चौदह वर्ष बाद",
     mapLabel: (stops: string) => `राम की यात्रा का मानचित्र: ${stops}; फिर अयोध्या की ओर घर वापसी।`,
+    hint: "कोई स्थान चुनें और देखें कि वहाँ क्या हुआ",
+    at: (place: string) => `${place} में`,
+    close: "बंद करें",
+    stopLabel: (place: string, event: string, n: number) => `${place}: ${event}। ${n} अध्याय`,
   },
   kanda: {
     word: "काण्ड",

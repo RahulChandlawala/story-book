@@ -45,3 +45,40 @@ export const lankaOutline: [number, number][] = [
   [9.8, 80.2], [9.3, 80.6], [8.6, 81.2], [7.6, 81.7], [7.0, 81.9], [6.2, 81.5], [5.92, 80.6],
   [6.05, 80.2], [6.9, 79.85], [8.0, 79.8], [9.0, 79.9],
 ];
+
+/**
+ * The chapters that happen at each stop, in reading order, as chapter ids
+ * ("kanda/slug"). A chapter that moves between places is listed where most
+ * of it happens; a few belong to two. Chapters set elsewhere (Valmiki's
+ * hermitage by the Tamasa, the road to Mithila) have no stop on the map.
+ */
+export const stopChapters: Record<string, string[]> = {
+  ayodhya: [
+    "bala/birth-of-the-princes",
+    "ayodhya/the-coronation-eve",
+    "ayodhya/kaikeyis-boons",
+    "yuddha/the-return-to-ayodhya",
+    "uttara/the-reign-of-rama",
+    "uttara/sitas-exile",
+    "uttara/the-final-departure",
+  ],
+  mithila: ["bala/journey-with-vishwamitra", "bala/the-bow-at-mithila"],
+  shringaverapura: ["ayodhya/into-exile"],
+  chitrakuta: ["ayodhya/bharata-at-chitrakuta"],
+  panchavati: ["aranya/panchavati", "aranya/shurpanakha", "aranya/the-golden-deer", "aranya/jatayu"],
+  kishkindha: [
+    "kishkindha/at-pampa",
+    "kishkindha/friendship-before-fire",
+    "kishkindha/vali-and-sugriva",
+    "kishkindha/the-southern-search",
+  ],
+  rameswaram: ["yuddha/vibhishanas-refuge", "yuddha/building-the-setu"],
+  lanka: [
+    "sundara/the-great-leap",
+    "sundara/the-city-of-gold",
+    "sundara/sita-in-the-ashoka-grove",
+    "sundara/the-burning-of-lanka",
+    "yuddha/the-war-for-lanka",
+    "yuddha/the-return-to-ayodhya",
+  ],
+};

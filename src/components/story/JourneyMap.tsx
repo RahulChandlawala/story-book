@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
-import { lankaOutline, mainlandOutline } from "@/content/journey";
+import { coverStyle } from "@/components/chapter/ChapterParts";
+import { lankaOutline, mainlandOutline, stopChapters } from "@/content/journey";
 import { library } from "@/i18n/server";
 import type { JourneyStop } from "@/types/content";
+import { JourneyStops, type PanelStop } from "./JourneyStops";
 
 /* Equirectangular projection: 50 units per degree, framed on 72–88°E, 6–28°N. */
 const W = 800;
@@ -35,14 +37,25 @@ function Traveller({ who, tone }: { who: "rama" | "sita"; tone: string }) {
   );
 }
 
-function Stop({ stop, tone = "#e6e1d8" }: { stop: JourneyStop; tone?: string }) {
+function Stop({ stop, label, tone = "#e6e1d8" }: { stop: JourneyStop; label: string; tone?: string }) {
   const [x, y] = at(stop);
   const right = stop.labelSide === "right";
   const tx = right ? x + 24 : x - 24;
   const anchor = right ? "start" : "end";
   return (
-    <g data-journey-stop style={{ transformOrigin: `${x}px ${y}px` }}>
-      <circle cx={x} cy={y} r="16" fill="none" stroke={tone} strokeOpacity="0.4" />
+    <g
+      data-journey-stop
+      data-journey-stop-id={stop.id}
+      role="button"
+      tabIndex={0}
+      aria-pressed="false"
+      aria-label={label}
+      className="cursor-pointer"
+      style={{ transformOrigin: `${x}px ${y}px` }}
+    >
+      {/* A generous, invisible target: the dot alone is too small to tap. */}
+      <circle cx={x} cy={y} r="46" fill="transparent" />
+      <circle data-stop-ring cx={x} cy={y} r="16" fill="none" stroke={tone} strokeOpacity="0.4" />
       <circle cx={x} cy={y} r="6" fill={tone} />
       <text x={tx} y={y - 4} textAnchor={anchor} className="fill-bone-soft font-display italic" fontSize="34">
         {stop.place}
@@ -64,11 +77,32 @@ function Step({ children }: { children: ReactNode }) {
  * abduction in red, and the flight home in gold.
  */
 export async function JourneyMap() {
-  const { ui, journey } = await library();
+  const { ui, journey, getChapter, getKanda, href } = await library();
   const t = ui.journey;
   const { start: journeyStart, mithila, route: exileRoute } = journey;
   const stops = [journeyStart, ...exileRoute];
   const lanka = exileRoute.find((s) => s.id === "lanka");
+
+  const panelStops: PanelStop[] = [journeyStart, mithila, ...exileRoute].map((stop) => ({
+    id: stop.id,
+    place: stop.place,
+    event: stop.event,
+    chapters: (stopChapters[stop.id] ?? []).map((id) => {
+      const [kandaSlug, slug] = id.split("/");
+      const chapter = getChapter(kandaSlug, slug);
+      const kanda = getKanda(kandaSlug);
+      // A typo in stopChapters should fail the build, not show an empty row.
+      if (!chapter || !kanda) throw new Error(`Journey stop "${stop.id}" lists an unknown chapter: ${id}`);
+      return {
+        href: href(`/kandas/${kanda.slug}/${chapter.slug}`),
+        title: chapter.title,
+        kandaName: kanda.name,
+        cover: { src: chapter.cover.painting.src, style: coverStyle(chapter.cover) },
+      };
+    }),
+  }));
+  const stopLabel = (stop: JourneyStop) =>
+    t.stopLabel(stop.place, stop.event, panelStops.find((s) => s.id === stop.id)?.chapters.length ?? 0);
 
   return (
     <section
@@ -83,12 +117,12 @@ export async function JourneyMap() {
           <div className="pt-6 md:pt-0">
             <h2 id="journey-title" className="font-display leading-none">
               <span className="block text-2xl italic">{t.before}</span>{" "}
-              <span data-split="chars" data-reveal className="block text-[clamp(3rem,8vw,6.5rem)] uppercase">
+              <span data-split="chars" data-reveal className="block whitespace-nowrap text-[clamp(3rem,7vw,5.75rem)] uppercase">
                 {t.title}
               </span>
             </h2>
             <p className="label mt-4 opacity-70">{t.subtitle}</p>
-            <ul className="mt-8 hidden space-y-2 md:block" aria-label={t.legend}>
+            <ul data-journey-aside className="mt-8 hidden space-y-2 md:block" aria-label={t.legend}>
               <li className="label flex items-center gap-3 opacity-80">
                 <span className="h-px w-8 bg-bone-soft" /> {t.ramasRoad}
               </li>
@@ -99,23 +133,24 @@ export async function JourneyMap() {
                 <span className="h-px w-8 bg-gold" /> {t.flightHome}
               </li>
             </ul>
-            <p className="mt-10 hidden max-w-xs text-xs opacity-50 md:block">
+            <p data-journey-aside className="mt-10 hidden max-w-xs text-xs opacity-50 md:block">
               {t.note}
             </p>
+            <JourneyStops stops={panelStops} />
           </div>
 
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="mx-auto h-[min(78svh,100%)] w-auto max-w-full"
-            role="img"
+            role="group"
             aria-label={t.mapLabel(stops.map((s) => `${s.place}, ${s.event}`).join("; "))}
           >
             {/* Land */}
-            <g fill="#1c1916" stroke="#e6e1d8" strokeOpacity="0.25" strokeWidth="1.5">
+            <g aria-hidden="true" fill="#1c1916" stroke="#e6e1d8" strokeOpacity="0.25" strokeWidth="1.5">
               <path d={outline(mainlandOutline)} />
               <path d={outline(lankaOutline)} />
             </g>
-            <g stroke="#e6e1d8" strokeOpacity="0.06">
+            <g aria-hidden="true" stroke="#e6e1d8" strokeOpacity="0.06">
               {[10, 15, 20, 25].map((lat) => (
                 <path key={lat} d={`M0 ${(28 - lat) * 50} H${W}`} />
               ))}
@@ -126,11 +161,11 @@ export async function JourneyMap() {
 
             <g fill="none" strokeLinecap="round">
               <Step>
-                <Stop stop={journeyStart} />
+                <Stop stop={journeyStart} label={stopLabel(journeyStart)} />
               </Step>
               <Step>
                 <path data-journey-path d={line(journeyStart, mithila, 40)} stroke="#e6e1d8" strokeWidth="2.5" strokeOpacity="0.6" />
-                <Stop stop={mithila} />
+                <Stop stop={mithila} label={stopLabel(mithila)} />
               </Step>
               {exileRoute.map((stop, i) => (
                 <Step key={stop.id}>
@@ -140,7 +175,7 @@ export async function JourneyMap() {
                     stroke="#e6e1d8"
                     strokeWidth="3"
                   />
-                  <Stop stop={stop} />
+                  <Stop stop={stop} label={stopLabel(stop)} />
                   {stop.id === "panchavati" && lanka ? (
                     <path data-journey-path data-traveller="sita" d={line(stop, lanka, -160)} stroke="#c2412b" strokeWidth="2.5" />
                   ) : null}
